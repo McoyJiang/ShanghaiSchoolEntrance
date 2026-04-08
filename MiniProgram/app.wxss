@@ -1,0 +1,322 @@
+/**app.wxss**/
+
+/* ==================== */
+/* 全局CSS变量 */
+/* ==================== */
+page {
+  /* 主题色 - 红色系 */
+  --primary-color: #E53935;
+  --primary-gradient: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+  --secondary-color: #F48FB1;
+  
+  /* 功能色 */
+  --success-color: #07c160;
+  --warning-color: #fa8c16;
+  --danger-color: #e64340;
+  --info-color: #1890ff;
+  
+  /* 背景色 */
+  --bg-primary: #f5f5f5;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  
+  /* 文字色 */
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-placeholder: #999999;
+  --text-light: #cccccc;
+  
+  /* 边框色 */
+  --border-color: #f0f0f0;
+  --border-light: #eeeeee;
+  
+  /* 安全区域 */
+  --safe-area-top: env(safe-area-inset-top);
+  --safe-area-bottom: env(safe-area-inset-bottom);
+  
+  /* 阴影 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+  
+  /* 圆角 */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 32rpx;
+  
+  /* 字号规范 - iPhone优化 */
+  --font-xs: 24rpx;
+  --font-sm: 26rpx;
+  --font-md: 28rpx;
+  --font-lg: 32rpx;
+  --font-xl: 36rpx;
+  --font-xxl: 40rpx;
+  
+  /* 间距 */
+  --spacing-xs: 10rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 48rpx;
+  
+  /* 动画 */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.35s ease;
+  
+  /* 字体 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* ==================== */
+/* 全局容器 */
+/* ==================== */
+.container {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  box-sizing: border-box;
+}
+
+/* ==================== */
+/* 安全区域适配 */
+/* ==================== */
+.safe-area-top {
+  padding-top: var(--safe-area-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: var(--safe-area-bottom);
+}
+
+/* 固定底部元素 - 自动适配安全区域 */
+.fixed-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding-bottom: calc(var(--spacing-md) + var(--safe-area-bottom));
+}
+
+/* ==================== */
+/* 通用卡片样式 */
+/* ==================== */
+.card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.card-title {
+  font-size: var(--font-lg);
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+/* ==================== */
+/* 按钮样式 */
+/* ==================== */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: var(--radius-md);
+  font-size: var(--font-lg);
+  font-weight: 500;
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  color: #ffffff;
+  box-shadow: 0 4rpx 16rpx rgba(229, 57, 53, 0.4);
+}
+
+.btn-secondary {
+  background-color: var(--bg-secondary);
+  color: var(--primary-color);
+  border: 2rpx solid var(--primary-color);
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: #ffffff;
+}
+
+/* ==================== */
+/* 标签样式 */
+/* ==================== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: var(--font-xs);
+  margin-right: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.tag-primary {
+  background-color: rgba(229, 57, 53, 0.1);
+  color: var(--primary-color);
+}
+
+.tag-success {
+  background-color: rgba(7, 193, 96, 0.1);
+  color: var(--success-color);
+}
+
+.tag-warning {
+  background-color: rgba(250, 140, 22, 0.1);
+  color: var(--warning-color);
+}
+
+.tag-danger {
+  background-color: rgba(230, 67, 64, 0.1);
+  color: var(--danger-color);
+}
+
+.tag-info {
+  background-color: rgba(24, 144, 255, 0.1);
+  color: var(--info-color);
+}
+
+/* ==================== */
+/* 空状态 */
+/* ==================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx var(--spacing-xl);
+  color: var(--text-placeholder);
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: var(--spacing-lg);
+}
+
+.empty-text {
+  font-size: var(--font-md);
+  color: var(--text-placeholder);
+}
+
+.empty-tip {
+  font-size: var(--font-sm);
+  color: var(--text-light);
+  margin-top: var(--spacing-sm);
+}
+
+/* ==================== */
+/* 加载状态 */
+/* ==================== */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-text {
+  font-size: var(--font-md);
+  color: var(--text-placeholder);
+  margin-top: var(--spacing-md);
+}
+
+/* ==================== */
+/* 骨架屏动画 */
+/* ==================== */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ==================== */
+/* 分割线 */
+/* ==================== */
+.divider {
+  height: 1rpx;
+  background-color: var(--border-color);
+  margin: var(--spacing-md) 0;
+}
+
+.divider-dashed {
+  height: 1rpx;
+  background: repeating-linear-gradient(
+    to right,
+    var(--border-color) 0,
+    var(--border-color) 10rpx,
+    transparent 10rpx,
+    transparent 20rpx
+  );
+  margin: var(--spacing-md) 0;
+}
+
+/* ==================== */
+/* 文字省略 */
+/* ==================== */
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ellipsis-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== */
+/* iPhone X 适配 */
+/* ==================== */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .iphonex-bottom {
+    padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  }
+}

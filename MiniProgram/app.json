@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/school_list/index",
+    "pages/school_detail/detail",
+    "pages/ai/index",
+    "pages/mine/index",
+    "pages/feedback/index"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于学校导航功能"
+    }
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#e64340",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/school_list/index",
+        "text": "学校"
+      },
+      {
+        "pagePath": "pages/ai/index",
+        "text": "AI搜"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  }
+}

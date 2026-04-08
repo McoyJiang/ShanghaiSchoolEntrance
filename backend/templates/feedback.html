@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户反馈 - 上海求学助手</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        h2 {
+            margin-top: 0;
+            color: #333;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 24px;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            color: #666;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+        
+        .tab:hover {
+            color: #667eea;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .type-selector {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .type-option {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        
+        .type-option:hover {
+            border-color: #667eea;
+        }
+        
+        .type-option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        
+        /* 反馈列表样式 */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-bar select,
+        .filter-bar input {
+            padding: 8px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .feedback-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .feedback-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px;
+            transition: box-shadow 0.2s;
+        }
+        
+        .feedback-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feedback-type {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .feedback-type.bug {
+            background: #ffe0e0;
+            color: #c00;
+        }
+        
+        .feedback-type.suggestion {
+            background: #e0f0ff;
+            color: #0066cc;
+        }
+        
+        .feedback-type.question {
+            background: #fff0e0;
+            color: #cc6600;
+        }
+        
+        .feedback-type.other {
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .feedback-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        
+        .feedback-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .feedback-status.resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .feedback-status.closed {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .feedback-content {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .feedback-meta {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            gap: 16px;
+        }
+        
+        .feedback-admin-reply {
+            margin-top: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .feedback-admin-reply-title {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .pagination button {
+            padding: 8px 16px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .pagination button:hover {
+            background: #f0f0f0;
+        }
+        
+        .pagination button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← 返回首页</a>
+        
+        <h2>💬 用户反馈</h2>
+        
+        <!-- 标签页 -->
+        <div class="tabs">
+            <div class="tab active" data-tab="submit">提交反馈</div>
+            <div class="tab" data-tab="list">反馈列表</div>
+            <div class="tab" data-tab="stats">统计信息</div>
+        </div>
+        
+        <!-- 消息提示 -->
+        <div class="message" id="message"></div>
+        
+        <!-- 提交反馈 -->
+        <div class="tab-content active" id="submit-tab">
+            <form id="feedback-form">
+                <div class="form-group">
+                    <label>用户ID</label>
+                    <input type="text" id="user-id" placeholder="请输入用户ID（如：openid 或自定义ID）" required />
+                </div>
+                
+                <div class="form-group">
+                    <label>反馈类型</label>
+                    <div class="type-selector" id="type-selector">
+                        <div class="type-option selected" data-type="bug">🐛 Bug 反馈</div>
+                        <div class="type-option" data-type="suggestion">💡 功能建议</div>
+                        <div class="type-option" data-type="question">❓ 使用问题</div>
+                        <div class="type-option" data-type="other">📝 其他</div>
+                    </div>
+                    <input type="hidden" id="feedback-type" value="bug" />
+                </div>
+                
+                <div class="form-group">
+                    <label>反馈内容 <span style="color: #999;">（必填）</span></label>
+                    <textarea id="feedback-content" placeholder="请详细描述您遇到的问题或建议..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>联系方式 <span style="color: #999;">（选填，方便我们回复您）</span></label>
+                    <input type="text" id="feedback-contact" placeholder="手机号或邮箱" />
+                </div>
+                
+                <button type="submit" class="btn" id="submit-btn">提交反馈</button>
+            </form>
+        </div>
+        
+        <!-- 反馈列表 -->
+        <div class="tab-content" id="list-tab">
+            <div class="filter-bar">
+                <input type="text" id="filter-user-id" placeholder="按用户ID筛选" />
+                <select id="filter-type">
+                    <option value="">全部类型</option>
+                    <option value="bug">Bug 反馈</option>
+                    <option value="suggestion">功能建议</option>
+                    <option value="question">使用问题</option>
+                    <option value="other">其他</option>
+                </select>
+                <select id="filter-status">
+                    <option value="">全部状态</option>
+                    <option value="pending">待处理</option>
+                    <option value="resolved">已解决</option>
+                    <option value="closed">已关闭</option>
+                </select>
+                <button class="btn btn-secondary" onclick="loadFeedbackList()">搜索</button>
+            </div>
+            
+            <div class="feedback-list" id="feedback-list">
+                <div class="loading">加载中...</div>
+            </div>
+            
+            <div class="pagination" id="pagination"></div>
+        </div>
+        
+        <!-- 统计信息 -->
+        <div class="tab-content" id="stats-tab">
+            <div class="stats-cards" id="stats-cards">
+                <div class="loading">加载中...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 当前选中的反馈类型
+        let selectedType = 'bug';
+        
+        // 标签页切换
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 切换标签页样式
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // 切换内容
+                const tabName = tab.dataset.tab;
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(`${tabName}-tab`).classList.add('active');
+                
+                // 加载数据
+                if (tabName === 'list') {
+                    loadFeedbackList();
+                } else if (tabName === 'stats') {
+                    loadStats();
+                }
+            });
+        });
+        
+        // 反馈类型选择
+        document.querySelectorAll('.type-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.type-option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedType = option.dataset.type;
+                document.getElementById('feedback-type').value = selectedType;
+            });
+        });
+        
+        // 显示消息
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = `message ${type}`;
+            setTimeout(() => {
+                messageEl.className = 'message';
+            }, 5000);
+        }
+        
+        // 提交反馈
+        document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const userId = document.getElementById('user-id').value.trim();
+            const content = document.getElementById('feedback-content').value.trim();
+            const contact = document.getElementById('feedback-contact').value.trim();
+            
+            if (!userId) {
+                showMessage('请输入用户ID', 'error');
+                return;
+            }
+            
+            if (!content) {
+                showMessage('请输入反馈内容', 'error');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '提交中...';
+            
+            try {
+                const response = await fetch('/api/feedback/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        type: selectedType,
+                        content: content,
+                        contact: contact || null
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.code === 0) {
+                    showMessage('反馈提交成功！感谢您的反馈', 'success');
+                    // 清空表单
+                    document.getElementById('feedback-content').value = '';
+                    document.getElementById('feedback-contact').value = '';
+                } else {
+                    showMessage(result.message || '提交失败', 'error');
+                }
+            } catch (error) {
+                showMessage('提交失败: ' + error.message, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '提交反馈';
+            }
+        });
+        
+        // 加载反馈列表
+        async function loadFeedbackList(page = 1) {
+            const userId = document.getElementById('filter-user-id').value.trim();
+            const type = document.getElementById('filter-type').value;
+            const status = document.getElementById('filter-status').value;
+            
+            const listEl = document.getElementById('feedback-list');
+            listEl.innerHTML = '<div class="loading">加载中...</div>';
+            
+            try {
+                let url = `/api/feedback/list?page=${page}&page_size=10`;
+                if (userId) url += `&user_id=${encodeURIComponent(userId)}`;
+                if (type) url += `&type=${type}`;
+                if (status) url += `&status=${status}`;
+                
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                if (result.code === 0) {
+                    renderFeedbackList(result.data);
+                } else {
+                    listEl.innerHTML = `<div class="empty-state">加载失败: ${result.message}</div>`;
+                }
+            } catch (error) {
+                listEl.innerHTML = `<div class="empty-state">加载失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 渲染反馈列表
+        function renderFeedbackList(data) {
+            const listEl = document.getElementById('feedback-list');
+            const paginationEl = document.getElementById('pagination');
+            
+            if (!data.feedbacks || data.feedbacks.length === 0) {
+                listEl.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <div>暂无反馈数据</div>
+                    </div>
+                `;
+                paginationEl.innerHTML = '';
+                return;
+            }
+            
+            listEl.innerHTML = data.feedbacks.map(feedback => `
+                <div class="feedback-item">
+                    <div class="feedback-header">
+                        <span class="feedback-type ${feedback.type}">${getTypeLabel(feedback.type)}</span>
+                        <span class="feedback-status ${feedback.status}">${getStatusLabel(feedback.status)}</span>
+                    </div>
+                    <div class="feedback-content">${escapeHtml(feedback.content)}</div>
+                    <div class="feedback-meta">
+                        <span>用户: ${feedback.user_id.substring(0, 12)}...</span>
+                        <span>时间: ${formatTime(feedback.created_at)}</span>
+                        ${feedback.contact ? `<span>联系: ${escapeHtml(feedback.contact)}</span>` : ''}
+                    </div>
+                    ${feedback.admin_reply ? `
+                        <div class="feedback-admin-reply">
+                            <div class="feedback-admin-reply-title">管理员回复</div>
+                            <div>${escapeHtml(feedback.admin_reply)}</div>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            // 渲染分页
+            const totalPages = Math.ceil(data.total / data.page_size);
+            if (totalPages > 1) {
+                let paginationHtml = '';
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationHtml += `<button class="${i === data.page ? 'active' : ''}" onclick="loadFeedbackList(${i})">${i}</button>`;
+                }
+                paginationEl.innerHTML = paginationHtml;
+            } else {
+                paginationEl.innerHTML = '';
+            }
+        }
+        
+        // 加载统计信息
+        async function loadStats() {
+            const statsEl = document.getElementById('stats-cards');
+            statsEl.innerHTML = '<div class="loading">加载中...</div>';
+            
+            try {
+                const response = await fetch('/api/feedback/stats/summary');
+                const result = await response.json();
+                
+                if (result.code === 0) {
+                    const stats = result.data;
+                    statsEl.innerHTML = `
+                        <div class="stat-card">
+                            <div class="stat-value">${stats.total}</div>
+                            <div class="stat-label">反馈总数</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${stats.by_status.pending || 0}</div>
+                            <div class="stat-label">待处理</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${stats.by_status.resolved || 0}</div>
+                            <div class="stat-label">已解决</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${stats.by_type.bug || 0}</div>
+                            <div class="stat-label">Bug反馈</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${stats.by_type.suggestion || 0}</div>
+                            <div class="stat-label">功能建议</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${stats.by_type.question || 0}</div>
+                            <div class="stat-label">使用问题</div>
+                        </div>
+                    `;
+                } else {
+                    statsEl.innerHTML = `<div class="empty-state">加载失败</div>`;
+                }
+            } catch (error) {
+                statsEl.innerHTML = `<div class="empty-state">加载失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 辅助函数
+        function getTypeLabel(type) {
+            const labels = {
+                bug: 'Bug 反馈',
+                suggestion: '功能建议',
+                question: '使用问题',
+                other: '其他'
+            };
+            return labels[type] || type;
+        }
+        
+        function getStatusLabel(status) {
+            const labels = {
+                pending: '待处理',
+                resolved: '已解决',
+                closed: '已关闭'
+            };
+            return labels[status] || status;
+        }
+        
+        function formatTime(timestamp) {
+            const date = new Date(timestamp * 1000);
+            return date.toLocaleString('zh-CN');
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+
+</html>

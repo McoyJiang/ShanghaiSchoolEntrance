@@ -1,0 +1,80 @@
+<!--pages/feedback/index.wxml-->
+<view class="container">
+  <!-- 顶部安全区域 -->
+  <view class="safe-area-top"></view>
+
+  <!-- 反馈表单 -->
+  <view class="form-section">
+    <view class="section-title">反馈类型</view>
+    <view class="type-selector">
+      <view 
+        class="type-item {{selectedType === 'bug' ? 'selected' : ''}}" 
+        bindtap="selectType" 
+        data-type="bug">
+        <text class="type-icon">🐛</text>
+        <text class="type-text">Bug反馈</text>
+      </view>
+      <view 
+        class="type-item {{selectedType === 'suggestion' ? 'selected' : ''}}" 
+        bindtap="selectType" 
+        data-type="suggestion">
+        <text class="type-icon">💡</text>
+        <text class="type-text">建议</text>
+      </view>
+      <view 
+        class="type-item {{selectedType === 'question' ? 'selected' : ''}}" 
+        bindtap="selectType" 
+        data-type="question">
+        <text class="type-icon">❓</text>
+        <text class="type-text">问题</text>
+      </view>
+      <view 
+        class="type-item {{selectedType === 'other' ? 'selected' : ''}}" 
+        bindtap="selectType" 
+        data-type="other">
+        <text class="type-icon">📝</text>
+        <text class="type-text">其他</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">反馈内容 <text class="required">*</text></view>
+    <textarea 
+      class="content-input" 
+      placeholder="请详细描述您遇到的问题或建议..."
+      value="{{content}}"
+      bindinput="onContentInput"
+      maxlength="500"
+    ></textarea>
+    <view class="char-count">{{content.length}}/500</view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">联系方式 <text class="optional">(选填)</text></view>
+    <input 
+      class="contact-input" 
+      placeholder="手机号或邮箱，方便我们回复您"
+      value="{{contact}}"
+      bindinput="onContactInput"
+    />
+  </view>
+
+  <!-- 提交按钮 -->
+  <button class="submit-btn" bindtap="submitFeedback" loading="{{submitting}}">
+    {{submitting ? '提交中...' : '提交反馈'}}
+  </button>
+
+  <!-- 提示信息 -->
+  <view class="tips-section">
+    <view class="tips-title">💡 温馨提示</view>
+    <view class="tips-content">
+      <text>• 感谢您的反馈，我们会认真对待每一条意见</text>
+      <text>• 如留下联系方式，我们可能会与您取得联系</text>
+      <text>• 您可以在"我的反馈"中查看处理进度</text>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>

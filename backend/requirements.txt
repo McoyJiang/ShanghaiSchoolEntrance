@@ -1,0 +1,28 @@
+# Web框架
+fastapi
+uvicorn[standard]
+starlette
+
+# 模板引擎
+jinja2
+
+# 数据验证
+pydantic
+
+# LLM SDK
+openai
+
+# 智谱 AI
+zai
+zai-sdk
+
+# 数据存储
+redis
+
+# 配置文件解析
+pyyaml
+
+requests
+
+# 结构化日志
+structlog

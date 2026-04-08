@@ -1,0 +1,970 @@
+/* pages/school/detail.wxss */
+
+/* ==================== */
+/* 页面容器 */
+/* ==================== */
+page {
+  background-color: #f5f5f5;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  box-sizing: border-box;
+}
+
+/* ==================== */
+/* 骨架屏 */
+/* ==================== */
+.skeleton-container {
+  padding: 20rpx;
+}
+
+.skeleton-header {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-title {
+  width: 200rpx;
+  height: 40rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-line {
+  width: 100%;
+  height: 32rpx;
+  border-radius: 6rpx;
+  margin-bottom: 12rpx;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+/* 骨架屏动画 */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+/* ==================== */
+/* 详情内容 */
+/* ==================== */
+.detail-content {
+  width: 100%;
+  padding: 0 20rpx;
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+}
+
+/* ==================== */
+/* 头部卡片 */
+/* ==================== */
+.header-card {
+  position: relative;
+  border-radius: 24rpx;
+  margin: 20rpx 0;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(229, 57, 53, 0.2);
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200rpx;
+  background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+}
+
+.header-content {
+  position: relative;
+  padding: 30rpx;
+  padding-top: 80rpx;
+  background: linear-gradient(180deg, rgba(229, 57, 53, 0.1) 0%, #ffffff 30%);
+}
+
+.school-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.school-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.school-type-badge {
+  padding: 10rpx 24rpx;
+  background-color: #e8f5e9;
+  color: #4caf50;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.school-type-badge.private {
+  background-color: #fff3e0;
+  color: #ff9800;
+}
+
+.school-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.meta-icon {
+  margin-right: 6rpx;
+  font-size: 28rpx;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 30rpx;
+  transition: transform 0.2s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.action-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.action-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* ==================== */
+/* 地址导航卡片 */
+/* ==================== */
+.address-nav-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.address-nav-card:active {
+  background-color: #f9f9f9;
+}
+
+.address-nav-left {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+
+.address-nav-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.address-nav-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.address-nav-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.address-nav-value {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.address-nav-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+  border-radius: 16rpx;
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+.address-nav-action:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.address-nav-action .nav-icon {
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.address-nav-action .nav-text {
+  font-size: 22rpx;
+  color: #fff;
+}
+
+/* ==================== */
+/* 核心信息卡片 */
+/* ==================== */
+.highlight-card {
+  background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(229, 57, 53, 0.3);
+}
+
+.highlight-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.highlight-title .title-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.highlight-title .title-text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.highlight-item {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  display: flex;
+  align-items: flex-start;
+}
+
+.highlight-item .item-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.highlight-item .item-icon.scope {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+}
+
+.highlight-item .item-icon.target {
+  background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+}
+
+.highlight-item .item-icon.scale {
+  background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+}
+
+.highlight-item .item-icon.class {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.highlight-item .item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.highlight-item .item-label {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 6rpx;
+}
+
+.highlight-item .item-value {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ==================== */
+/* 信息卡片通用样式 */
+/* ==================== */
+.info-card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  padding-bottom: 20rpx;
+  margin-bottom: 20rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.title-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.title-text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.title-toggle {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  background-color: #f5f5f5;
+  border-radius: 20rpx;
+}
+
+.toggle-icon {
+  font-size: 24rpx;
+  color: #E53935;
+  margin-right: 4rpx;
+}
+
+.toggle-arrow {
+  font-size: 20rpx;
+  color: #E53935;
+}
+
+/* ==================== */
+/* 信息列表 */
+/* ==================== */
+.info-list {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.info-list.collapsed {
+  max-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.info-item {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  padding: 16rpx 0;
+  box-sizing: border-box;
+}
+
+.info-item.full-width {
+  width: 100%;
+}
+
+.info-item .item-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.info-item .item-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.info-item .item-value.address {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.info-item .item-value.phone {
+  color: #667eea;
+}
+
+/* ==================== */
+/* 招生简章 */
+/* ==================== */
+.enrollment-guide {
+  background-color: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.guide-content {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+}
+
+.no-data {
+  text-align: center;
+  padding: 30rpx;
+}
+
+.no-data-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ==================== */
+/* 学校简介 */
+/* ==================== */
+.intro-content {
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.intro-content.collapsed {
+  max-height: 0;
+}
+
+.intro-description {
+  margin-bottom: 24rpx;
+}
+
+.description-text {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+  text-align: justify;
+  white-space: pre-line;
+}
+
+/* 办学特色 */
+.features-section {
+  margin-bottom: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx dashed #eee;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.feature-dot {
+  color: #667eea;
+  font-size: 20rpx;
+  margin-right: 12rpx;
+  margin-top: 6rpx;
+}
+
+.feature-text {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* 师资情况 */
+.faculty-section {
+  padding-top: 20rpx;
+  border-top: 1rpx dashed #eee;
+}
+
+.faculty-text {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* ==================== */
+/* 标签容器 */
+/* ==================== */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tag-item {
+  padding: 12rpx 28rpx;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  color: #1976d2;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+}
+
+/* ==================== */
+/* 年份标签 */
+/* ==================== */
+.year-tag {
+  margin-left: auto;
+  padding: 6rpx 16rpx;
+  background-color: #e8f5e9;
+  color: #388e3c;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+}
+
+/* ==================== */
+/* 划片范围卡片 */
+/* ==================== */
+.geographic-boundary-card {
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(67, 206, 162, 0.3);
+}
+
+.geographic-boundary-card .card-title {
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.geographic-boundary-card .card-title .title-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.geographic-boundary-card .card-title .title-text {
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.geographic-boundary-card .year-tag {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #185a9d;
+  padding: 6rpx 16rpx;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.boundary-content {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.boundary-description {
+  margin-bottom: 12rpx;
+}
+
+.boundary-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.boundary-note {
+  display: flex;
+  align-items: center;
+  padding-top: 12rpx;
+  border-top: 1rpx dashed #eee;
+}
+
+.boundary-note .note-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.boundary-note .note-text {
+  font-size: 24rpx;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.boundary-disclaimer {
+  text-align: center;
+  padding: 8rpx 0;
+}
+
+.boundary-disclaimer .disclaimer-text {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==================== */
+/* 学区信息卡片样式 */
+/* ==================== */
+.enrollment-section {
+  margin-bottom: 24rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx dashed #eee;
+}
+
+.enrollment-section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* 对口小区列表 */
+.community-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.community-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  padding: 16rpx;
+  background-color: #fafafa;
+  border-radius: 10rpx;
+}
+
+.community-name {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.community-dot {
+  color: #667eea;
+  font-size: 18rpx;
+  margin-right: 10rpx;
+}
+
+.community-stability {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-left: 28rpx;
+}
+
+.stability-tag {
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  font-size: 22rpx;
+}
+
+.stability-tag.high {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.stability-tag.medium {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.stability-tag.low {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.adjustment-note {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 招生优先级列表 */
+.priority-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.priority-item {
+  padding: 16rpx;
+  background-color: #fafafa;
+  border-radius: 10rpx;
+  border-left: 6rpx solid #667eea;
+}
+
+.priority-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.priority-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36rpx;
+  height: 36rpx;
+  background-color: #667eea;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 22rpx;
+  font-weight: bold;
+  margin-right: 12rpx;
+}
+
+.priority-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.priority-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-left: 48rpx;
+}
+
+.condition-tag {
+  padding: 6rpx 14rpx;
+  background-color: #e3f2fd;
+  color: #1565c0;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+}
+
+/* 招生计划网格 */
+.capacity-grid {
+  display: flex;
+  justify-content: flex-start;
+  gap: 40rpx;
+  padding: 16rpx 0;
+}
+
+.capacity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.capacity-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.capacity-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.overflow-policy {
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  background-color: #fff8e1;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.policy-label {
+  color: #f57c00;
+  font-weight: 500;
+}
+
+.policy-text {
+  color: #666;
+}
+
+/* 统筹安排 */
+.adjustment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.adjustment-row {
+  display: flex;
+  align-items: flex-start;
+  font-size: 26rpx;
+}
+
+.adjustment-label {
+  color: #999;
+  min-width: 140rpx;
+  flex-shrink: 0;
+}
+
+.adjustment-value {
+  color: #555;
+  flex: 1;
+}
+
+/* 学区备注 */
+.enrollment-notes {
+  margin-top: 20rpx;
+  padding: 16rpx;
+  background-color: #f5f5f5;
+  border-radius: 10rpx;
+}
+
+.notes-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* ==================== */
+/* 底部占位 */
+/* ==================== */
+.bottom-placeholder {
+  height: 140rpx;
+}
+
+/* ==================== */
+/* 底部操作栏 */
+/* ==================== */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.ai-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+  color: #fff;
+  border: none;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 6rpx 20rpx rgba(229, 57, 53, 0.4);
+}
+
+.ai-btn::after {
+  border: none;
+}
+
+.ai-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.btn-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.btn-text {
+  font-size: 32rpx;
+}
+
+/* ==================== */
+/* 错误状态 */
+/* ==================== */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 40rpx;
+}
+
+.error-icon {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+}
+
+.error-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 30rpx;
+}
+
+.back-btn {
+  padding: 20rpx 60rpx;
+  background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+  color: #fff;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(229, 57, 53, 0.3);
+}
+
+.back-btn::after {
+  border: none;
+}

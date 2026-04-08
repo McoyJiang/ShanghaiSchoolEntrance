@@ -1,0 +1,263 @@
+<!--pages/school/detail.wxml-->
+<view class="container">
+  <!-- 加载中骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton-container">
+    <view class="skeleton-header skeleton"></view>
+    <view class="skeleton-card">
+      <view class="skeleton-title skeleton"></view>
+      <view class="skeleton-line skeleton"></view>
+      <view class="skeleton-line short skeleton"></view>
+    </view>
+    <view class="skeleton-card">
+      <view class="skeleton-title skeleton"></view>
+      <view class="skeleton-line skeleton"></view>
+      <view class="skeleton-line skeleton"></view>
+    </view>
+  </view>
+
+  <!-- 学校详情 -->
+  <view wx:if="{{!loading && school}}" class="detail-content">
+    <!-- 学校头部卡片 -->
+    <view class="header-card">
+      <view class="header-bg"></view>
+      <view class="header-content">
+        <view class="school-header">
+          <text class="school-name">{{school.school_name}}</text>
+          <view class="school-type-badge {{school.basic_info.school_type === '公办' ? 'public' : 'private'}}">
+            {{school.basic_info.school_type}}
+          </view>
+        </view>
+        
+        <view class="school-meta">
+          <view class="meta-item">
+            <text class="meta-icon">📍</text>
+            <text class="meta-text">{{school.district}} · {{school.town}}</text>
+          </view>
+          <view class="meta-item" wx:if="{{school.basic_info.founded_year}}">
+            <text class="meta-icon">📅</text>
+            <text class="meta-text">{{school.basic_info.founded_year}}年创办</text>
+          </view>
+        </view>
+
+        <!-- 快捷操作 -->
+        <view class="quick-actions">
+          <view class="action-btn" bindtap="onCall" wx:if="{{school.basic_info.phone}}">
+            <text class="action-icon">📞</text>
+            <text class="action-text">电话咨询</text>
+          </view>
+          <view class="action-btn" bindtap="onFavorite">
+            <text class="action-icon">{{isFavorite ? '⭐' : '☆'}}</text>
+            <text class="action-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
+          </view>
+          <view class="action-btn" bindtap="onShare">
+            <text class="action-icon">🔄</text>
+            <text class="action-text">分享</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 地址导航卡片 -->
+    <view class="address-nav-card" wx:if="{{school.basic_info.address}}" bindtap="onNavigate">
+      <view class="address-nav-left">
+        <view class="address-nav-info">
+          <text class="address-nav-value">{{school.basic_info.address}}</text>
+        </view>
+      </view>
+      <view class="address-nav-action">
+        <text class="nav-icon">🧭</text>
+        <text class="nav-text">导航</text>
+      </view>
+    </view>
+
+    <!-- 划片范围卡片 - 2025年招生划片 -->
+    <view class="info-card geographic-boundary-card" wx:if="{{school.enrollment_data && school.enrollment_data.data && school.enrollment_data.data.geographic_boundary}}">
+      <view class="card-title">
+        <text class="title-icon">🗺️</text>
+        <text class="title-text">划片范围</text>
+        <text class="year-tag" wx:if="{{school.enrollment_data.year}}">{{school.enrollment_data.year}}年</text>
+      </view>
+      
+      <view class="boundary-content">
+        <view class="boundary-description">
+          <text class="boundary-text">{{school.enrollment_data.data.geographic_boundary.description}}</text>
+        </view>
+        <view class="boundary-note" wx:if="{{school.enrollment_data.data.capacity_constraints && school.enrollment_data.data.capacity_constraints.planned_classes}}">
+          <text class="note-icon">📌</text>
+          <text class="note-text">{{school.enrollment_data.data.capacity_constraints.planned_classes}}个班</text>
+        </view>
+      </view>
+      
+      <view class="boundary-disclaimer">
+        <text class="disclaimer-text">* 以上划片范围仅供参考，具体以当年教育部门官方公布为准</text>
+      </view>
+    </view>
+
+    
+
+    <!-- 基本信息卡片 -->
+    <view class="info-card">
+      <view class="card-title">
+        <text class="title-icon">🏫</text>
+        <text class="title-text">基本信息</text>
+        <view class="title-toggle" bindtap="toggleBasicInfo">
+          <text class="toggle-icon">{{showBasicInfo ? '收起' : '展开'}}</text>
+          <text class="toggle-arrow">{{showBasicInfo ? '▲' : '▼'}}</text>
+        </view>
+      </view>
+      
+      <view class="info-list {{showBasicInfo ? '' : 'collapsed'}}">
+        <view class="info-item">
+          <text class="item-label">创办年月</text>
+          <text class="item-value">{{school.basic_info.founded_year || '暂无'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="item-label">学校性质</text>
+          <text class="item-value">{{school.basic_info.school_type}}</text>
+        </view>
+        <view class="info-item">
+          <text class="item-label">所属区域</text>
+          <text class="item-value">{{school.district}}</text>
+        </view>
+        <view class="info-item">
+          <text class="item-label">所属乡镇</text>
+          <text class="item-value">{{school.town}}</text>
+        </view>
+        <view class="info-item full-width" wx:if="{{school.basic_info.address}}">
+          <text class="item-label">学校地址</text>
+          <text class="item-value address">{{school.basic_info.address}}</text>
+        </view>
+        <view class="info-item full-width" wx:if="{{school.basic_info.phone}}">
+          <text class="item-label">联系电话</text>
+          <text class="item-value phone" bindtap="onCall">{{school.basic_info.phone}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 学校简介卡片 -->
+    <view class="info-card" wx:if="{{school.school_intro}}">
+      <view class="card-title">
+        <text class="title-icon">📖</text>
+        <text class="title-text">学校简介</text>
+        <view class="title-toggle" bindtap="toggleIntro">
+          <text class="toggle-icon">{{showIntro ? '收起' : '展开'}}</text>
+          <text class="toggle-arrow">{{showIntro ? '▲' : '▼'}}</text>
+        </view>
+      </view>
+      
+      <view class="intro-content {{showIntro ? '' : 'collapsed'}}">
+        <view class="intro-description" wx:if="{{school.school_intro.description}}">
+          <text class="description-text">{{school.school_intro.description}}</text>
+        </view>
+        
+        <!-- 办学特色 -->
+        <view class="features-section" wx:if="{{school.school_intro.features && school.school_intro.features.length > 0}}">
+          <view class="section-title">办学特色</view>
+          <view class="features-list">
+            <view class="feature-item" wx:for="{{school.school_intro.features}}" wx:key="*this">
+              <text class="feature-dot">●</text>
+              <text class="feature-text">{{item}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 师资情况 -->
+        <view class="faculty-section" wx:if="{{school.school_intro.faculty}}">
+          <view class="section-title">师资情况</view>
+          <text class="faculty-text">{{school.school_intro.faculty}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 学区信息卡片 -->
+    <view class="info-card" wx:if="{{school.enrollment_data && school.enrollment_data.data}}">
+      <view class="card-title">
+        <text class="title-icon">🎯</text>
+        <text class="title-text">学区信息</text>
+        <text class="year-tag" wx:if="{{school.enrollment_data.year}}">{{school.enrollment_data.year}}年</text>
+      </view>
+      
+      <!-- 对口小区 -->
+      <view class="enrollment-section" wx:if="{{school.enrollment_data.data.catchment_scope && school.enrollment_data.data.catchment_scope.communities.length > 0}}">
+        <view class="section-title">对口小区</view>
+        <view class="community-list">
+          <view class="community-item" wx:for="{{school.enrollment_data.data.catchment_scope.communities}}" wx:key="name">
+            <view class="community-name">
+              <text class="community-dot">●</text>
+              <text>{{item.name}}</text>
+            </view>
+            <view class="community-stability">
+              <text class="stability-tag {{item.admission_stability === '高' ? 'high' : item.admission_stability === '中' ? 'medium' : 'low'}}">
+                {{item.admission_stability === '高' ? '录取稳定' : item.admission_stability === '中' ? '基本稳定' : '可能统筹'}}
+              </text>
+              <text class="adjustment-note" wx:if="{{item.historical_adjustment.has_occurred}}">
+                （{{item.historical_adjustment.description}}）
+              </text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 招生优先级 -->
+      <view class="enrollment-section" wx:if="{{school.enrollment_data.data.enrollment_priority_rules}}">
+        <view class="section-title">招生优先级</view>
+        <view class="priority-list">
+          <view class="priority-item" wx:for="{{school.enrollment_data.data.enrollment_priority_rules}}" wx:key="priority">
+            <view class="priority-header">
+              <text class="priority-num">{{item.priority}}</text>
+              <text class="priority-label">{{item.label}}</text>
+            </view>
+            <view class="priority-conditions">
+              <text class="condition-tag" wx:if="{{item.conditions.hukou}}">户口: {{item.conditions.hukou}}</text>
+              <text class="condition-tag" wx:if="{{item.conditions.property}}">房产: {{item.conditions.property}}</text>
+              <text class="condition-tag" wx:if="{{item.conditions.residence_years}}">居住年限: {{item.conditions.residence_years}}</text>
+              <text class="condition-tag" wx:if="{{item.conditions.points}}">积分: {{item.conditions.points}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 招生计划 -->
+      <view class="enrollment-section" wx:if="{{school.enrollment_data.data.capacity_constraints}}">
+        <view class="section-title">招生计划</view>
+        <view class="capacity-grid">
+          <view class="capacity-item">
+            <text class="capacity-value">{{school.enrollment_data.data.capacity_constraints.planned_classes}}</text>
+            <text class="capacity-label">计划班级</text>
+          </view>
+          <view class="capacity-item">
+            <text class="capacity-value">{{school.enrollment_data.data.capacity_constraints.max_students}}</text>
+            <text class="capacity-label">最大招生</text>
+          </view>
+        </view>
+        <view class="overflow-policy" wx:if="{{school.enrollment_data.data.capacity_constraints.overflow_handling}}">
+          <text class="policy-label">统筹政策：</text>
+          <text class="policy-text">{{school.enrollment_data.data.capacity_constraints.overflow_handling}}</text>
+        </view>
+      </view>
+      
+      <!-- 备注 -->
+      <view class="enrollment-notes" wx:if="{{school.enrollment_data.data.notes}}">
+        <text class="notes-text">📌 {{school.enrollment_data.data.notes}}</text>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="bottom-placeholder"></view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="action-bar" wx:if="{{!loading && school}}">
+    <button class="ai-btn" bindtap="goToAI">
+      <text class="btn-icon">🤖</text>
+      <text class="btn-text">AI咨询此学校</text>
+    </button>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:if="{{!loading && !school}}" class="error-state">
+    <text class="error-icon">😕</text>
+    <text class="error-text">学校信息不存在</text>
+    <button class="back-btn" bindtap="goBack">返回列表</button>
+  </view>
+</view>

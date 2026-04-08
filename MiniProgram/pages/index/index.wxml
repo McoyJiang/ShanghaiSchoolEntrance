@@ -1,0 +1,229 @@
+<view class="container">
+  <!-- 顶部安全区域 -->
+  <view class="safe-area-top"></view>
+
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="location-box">
+      <text class="location-icon">📍</text>
+      <text class="location-text">上海</text>
+    </view>
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input"
+        placeholder="搜索学校、学区、对口小区..."
+        placeholder-class="search-placeholder"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+    </view>
+  </view>
+
+  <!-- 公告横幅 -->
+  <view class="notice-bar" wx:if="{{showNoticeBar}}">
+    <view class="notice-content">
+      <text class="notice-icon">🎉</text>
+      <text class="notice-text">当前版本支持：嘉定区小学查询，其他区域筹备中</text>
+    </view>
+    <view class="notice-close" bindtap="onCloseNoticeBar">
+      <text>×</text>
+    </view>
+  </view>
+
+  <!-- 快捷功能入口 -->
+  <view class="quick-entry">
+    <view class="entry-item" bindtap="onQuickEntry" data-type="enrollment">
+      <view class="entry-icon enrollment">📋</view>
+      <text class="entry-text">招生政策</text>
+    </view>
+    <view class="entry-item" bindtap="onQuickEntry" data-type="catchment">
+      <view class="entry-icon catchment">🏘️</view>
+      <text class="entry-text">对口小区</text>
+    </view>
+    <view class="entry-item" bindtap="onQuickEntry" data-type="progression">
+      <view class="entry-icon progression">🎓</view>
+      <text class="entry-text">升学路径</text>
+    </view>
+    <view class="entry-item" bindtap="onQuickEntry" data-type="ai">
+      <view class="entry-icon ai">🤖</view>
+      <text class="entry-text">AI咨询</text>
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <!-- 区域选择器（自定义） -->
+    <view class="filter-item active" bindtap="showDistrictPicker">
+      <text>{{selectedDistrict}}</text>
+      <text class="arrow">▼</text>
+    </view>
+    <!-- 类型选择器 -->
+    <picker 
+      mode="selector" 
+      range="{{schoolTypes}}" 
+      value="{{typeIndex}}"
+      bindchange="onTypeChange"
+    >
+      <view class="filter-item {{typeIndex > 0 ? 'active' : ''}}">
+        <text>{{schoolTypes[typeIndex]}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+    <!-- 排序选择器 -->
+    <picker 
+      mode="selector" 
+      range="{{sortOptions}}" 
+      value="{{sortIndex}}"
+      bindchange="onSortChange"
+    >
+      <view class="filter-item {{sortIndex > 0 ? 'active' : ''}}">
+        <text>{{sortOptions[sortIndex]}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 自定义区域选择弹窗 -->
+  <view class="district-picker-mask" wx:if="{{showDistrictPicker}}" bindtap="hideDistrictPicker">
+    <view class="district-picker" catchtap="preventBubble">
+      <view class="picker-header">
+        <text class="picker-title">选择区域</text>
+        <text class="picker-close" bindtap="hideDistrictPicker">×</text>
+      </view>
+      <scroll-view scroll-y class="picker-body">
+        <view class="district-tip">
+          <text class="tip-icon">💡</text>
+          <text class="tip-text">当前仅支持嘉定区，其他区域数据筹备中</text>
+        </view>
+        <view class="district-grid">
+          <view 
+            class="district-item {{item.enabled ? '' : 'disabled'}} {{selectedDistrict === item.name ? 'selected' : ''}}"
+            wx:for="{{allDistricts}}" 
+            wx:key="name"
+            data-name="{{item.name}}"
+            data-enabled="{{item.enabled}}"
+            bindtap="onSelectDistrict"
+          >
+            <text>{{item.name}}</text>
+            <text class="district-status" wx:if="{{!item.enabled}}">筹备中</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 学校列表 -->
+  <view class="school-list">
+    <view class="list-header">
+      <text class="list-title">嘉定区小学</text>
+      <text class="list-count">共 {{schoolList.length}} 所</text>
+    </view>
+    
+    <block wx:for="{{schoolList}}" wx:key="id">
+      <view class="school-card" bindtap="onSchoolTap" data-id="{{item.id}}">
+        <!-- 学校图片 -->
+        <view class="school-image-wrapper">
+          <image 
+            class="school-image"
+            src="{{item.cover || '/images/default-school.png'}}"
+            mode="aspectFill"
+          />
+          <!-- 招生状态标签 -->
+          <view class="enrollment-status {{item.enrollmentStatus === '招生中' ? 'enrolling' : 'closed'}}">
+            {{item.enrollmentStatus || '招生中'}}
+          </view>
+        </view>
+
+        <!-- 学校信息 -->
+        <view class="school-info">
+          <view class="school-header">
+            <text class="school-name">{{item.name}}</text>
+            <view class="school-type {{item.type === '公办' ? 'public' : 'private'}}">
+              {{item.type}}
+            </view>
+          </view>
+
+          <!-- 核心数据展示 -->
+          <view class="school-stats">
+            <view class="stat-item" wx:if="{{item.rating}}">
+              <text class="stat-value">{{item.rating}}</text>
+              <text class="stat-label">评分</text>
+            </view>
+            <view class="stat-item" wx:if="{{item.classCount}}">
+              <text class="stat-value">{{item.classCount}}</text>
+              <text class="stat-label">班级</text>
+            </view>
+            <view class="stat-item" wx:if="{{item.distance}}">
+              <text class="stat-value">{{item.distance}}</text>
+              <text class="stat-label">距您</text>
+            </view>
+          </view>
+
+          <!-- 标签 -->
+          <view class="tag-box">
+            <block wx:for="{{item.tags}}" wx:for-item="tag" wx:key="index">
+              <view class="tag {{tag.type || 'default'}}">
+                {{tag.label || tag}}
+              </view>
+            </block>
+          </view>
+
+          <!-- 对口小区 -->
+          <view class="catchment-info" wx:if="{{item.catchmentAreas}}">
+            <text class="catchment-icon">🏘️</text>
+            <text class="catchment-text ellipsis">对口: {{item.catchmentAreas}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}" bindtap="loadMore">
+      <text>加载更多学校</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!hasMore && schoolList.length > 0}}">
+      <text>— 已展示全部学校 —</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{schoolList.length === 0 && !loading}}">
+      <text class="empty-icon">🏫</text>
+      <text class="empty-text">暂无符合条件的学校</text>
+      <text class="empty-tip">请尝试修改筛选条件</text>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>
+
+<!-- 首次使用弹窗 -->
+<view class="modal-mask" wx:if="{{showFirstUseModal}}" bindtap="onCloseFirstUseModal">
+  <view class="modal-container" catchtap="preventBubble">
+    <view class="modal-header">
+      <text class="modal-icon">📢</text>
+      <text class="modal-title">温馨提示</text>
+    </view>
+    <view class="modal-body">
+      <view class="modal-welcome">欢迎使用上海入学助手！</view>
+      <view class="modal-desc">当前版本支持的查询范围：</view>
+      <view class="modal-scope">
+        <view class="scope-item">
+          <text class="scope-check">✓</text>
+          <text class="scope-text">区域：嘉定区</text>
+        </view>
+        <view class="scope-item">
+          <text class="scope-check">✓</text>
+          <text class="scope-text">学段：小学</text>
+        </view>
+      </view>
+      <view class="modal-tip">其他区域和学段正在筹备中，敬请期待！</view>
+    </view>
+    <view class="modal-footer">
+      <view class="modal-btn" bindtap="onCloseFirstUseModal">我知道了</view>
+    </view>
+  </view>
+</view>

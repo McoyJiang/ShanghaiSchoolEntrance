@@ -1,0 +1,123 @@
+<!--pages/mine/index.wxml-->
+<view class="container">
+  <!-- 顶部安全区域 -->
+  <view class="safe-area-top"></view>
+
+  <!-- 用户卡片 -->
+  <view class="user-card">
+    <view class="card-bg"></view>
+    <view class="card-content">
+      <!-- 未登录状态 -->
+      <block wx:if="{{!userInfo}}">
+        <view class="avatar avatar-default">
+          <text class="avatar-text">👤</text>
+        </view>
+        <view class="user-info">
+          <view class="nickname">欢迎使用</view>
+          <view class="login-tip">登录后享受更多服务</view>
+        </view>
+        <view class="login-entry" bindtap="showLoginPanel">
+          <text class="login-entry-text">登录</text>
+          <text class="login-entry-arrow">›</text>
+        </view>
+      </block>
+      
+      <!-- 已登录状态 -->
+      <block wx:else>
+        <view class="avatar avatar-logged">
+          <image wx:if="{{userInfo.avatarUrl}}" src="{{userInfo.avatarUrl}}" mode="aspectFill" class="avatar-img-full"></image>
+          <text wx:else class="avatar-text">😊</text>
+        </view>
+        <view class="user-info">
+          <view class="nickname">{{userInfo.nickName || '微信用户'}}</view>
+          <view class="user-id" wx:if="{{userInfo.phone}}">📱 {{userInfo.phone}}</view>
+          <view class="user-id" wx:else>已登录</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 登录面板 - 未登录时显示 -->
+  <view class="login-section" wx:if="{{showLogin && !userInfo}}">
+    <view class="section-title">登录 / 注册</view>
+    
+    <!-- 头像选择 -->
+    <view class="form-item">
+      <text class="form-label">选择头像</text>
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{tempAvatarUrl}}" src="{{tempAvatarUrl}}" class="avatar-preview"></image>
+        <view wx:else class="avatar-placeholder">
+          <text class="placeholder-icon">📷</text>
+          <text class="placeholder-text">点击选择</text>
+        </view>
+      </button>
+    </view>
+    
+    <!-- 昵称输入 -->
+    <view class="form-item">
+      <text class="form-label">输入昵称</text>
+      <input 
+        type="nickname" 
+        class="nickname-input" 
+        placeholder="请输入昵称" 
+        placeholder-class="input-placeholder"
+        bindinput="onNicknameInput"
+        bindblur="onNicknameBlur"
+        value="{{tempNickname}}"
+      />
+    </view>
+    
+    <!-- 登录按钮 -->
+    <button class="login-btn" bindtap="handleLogin">
+      <text class="login-btn-icon">🔐</text>
+      <text class="login-btn-text">微信一键登录</text>
+    </button>
+    
+    <view class="login-agreement">
+      登录即代表同意<text class="link">《用户协议》</text>和<text class="link">《隐私政策》</text>
+    </view>
+  </view>
+
+  <!-- 手机号绑定区域 -->
+  <view class="phone-section" wx:if="{{userInfo && !userInfo.phone}}">
+    <view class="phone-content">
+      <view class="phone-icon">📱</view>
+      <view class="phone-info">
+        <view class="phone-title">绑定手机号</view>
+        <view class="phone-desc">享受更完整的服务体验</view>
+      </view>
+    </view>
+    <button class="phone-btn" open-type="getPhoneNumber" bindgetphonenumber="onGetPhoneNumber">
+      立即绑定
+    </button>
+    <button class="skip-btn" bindtap="skipBindPhone">稍后再说</button>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="menu-item" bindtap="handleMenuClick" data-type="about">
+        <view class="menu-icon">ℹ️</view>
+        <view class="menu-content">
+          <text class="menu-text">关于我们</text>
+          <text class="menu-desc">了解上海入学助手</text>
+        </view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view class="logout-section" wx:if="{{userInfo}}">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>上海入学助手 v1.0.0</text>
+    <text class="version-sub">让择校更轻松</text>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>

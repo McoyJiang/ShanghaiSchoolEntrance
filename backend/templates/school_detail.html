@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学校详情预览 - 上海求学助手</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        /* 学校选择器 */
+        .school-selector {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+        }
+
+        .selector-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .selector-dropdown {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .selector-dropdown:focus {
+            border-color: #E53935;
+        }
+
+        /* 加载状态 */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 0;
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* 头部卡片 */
+        .header-card {
+            background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+            border-radius: 12px;
+            padding: 24px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4rpx 20rpx rgba(229, 57, 53, 0.3);
+        }
+
+        .school-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .school-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .school-type-badge {
+            padding: 6px 14px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .school-type-badge.private {
+            background-color: rgba(255, 152, 0, 0.3);
+        }
+
+        .school-location {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 6px;
+        }
+
+        .location-icon {
+            margin-right: 6px;
+        }
+
+        /* 信息卡片 */
+        .info-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .title-icon {
+            font-size: 18px;
+            margin-right: 8px;
+        }
+
+        .title-text {
+            font-size: 17px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .year-tag {
+            margin-left: auto;
+            padding: 4px 10px;
+            background-color: #e8f5e9;
+            color: #388e3c;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* 信息列表 */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #f8f8f8;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-label {
+            color: #999;
+            min-width: 90px;
+            flex-shrink: 0;
+        }
+
+        .item-value {
+            color: #333;
+            flex: 1;
+            word-break: break-all;
+            line-height: 1.5;
+        }
+
+        /* 招生简章 */
+        .enrollment-guide {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .guide-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .guide-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 学校简介 */
+        .intro-description {
+            margin-bottom: 16px;
+        }
+
+        .description-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .features-section, .faculty-section {
+            padding-top: 12px;
+            border-top: 1px dashed #eee;
+            margin-bottom: 12px;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .feature-dot {
+            color: #E53935;
+            font-size: 10px;
+            margin-right: 8px;
+        }
+
+        .faculty-text {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* 学校规模网格 */
+        .scale-grid {
+            display: flex;
+            justify-content: space-around;
+            padding: 16px 0;
+        }
+
+        .scale-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .scale-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #E53935;
+        }
+
+        .scale-label {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        /* 学区信息样式 */
+        .enrollment-section {
+            margin-bottom: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed #eee;
+        }
+
+        .enrollment-section:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .community-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .community-item {
+            padding: 12px;
+            background-color: #fafafa;
+            border-radius: 8px;
+        }
+
+        .community-name {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .community-dot {
+            color: #E53935;
+            font-size: 8px;
+            margin-right: 8px;
+        }
+
+        .community-stability {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-left: 16px;
+            margin-top: 6px;
+        }
+
+        .stability-tag {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .stability-tag.high {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .stability-tag.medium {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+
+        .stability-tag.low {
+            background-color: #ffebee;
+            color: #d32f2f;
+        }
+
+        .adjustment-note {
+            font-size: 11px;
+            color: #999;
+        }
+
+        /* 招生优先级 */
+        .priority-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .priority-item {
+            padding: 12px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            border-left: 4px solid #E53935;
+        }
+
+        .priority-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .priority-num {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            background-color: #E53935;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .priority-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .priority-conditions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-left: 30px;
+        }
+
+        .condition-tag {
+            padding: 4px 10px;
+            background-color: #ffebee;
+            color: #E53935;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        /* 招生计划 */
+        .capacity-grid {
+            display: flex;
+            gap: 30px;
+            padding: 12px 0;
+        }
+
+        .capacity-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .capacity-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #E53935;
+        }
+
+        .capacity-label {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .overflow-policy {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background-color: #fff8e1;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .policy-label {
+            color: #f57c00;
+            font-weight: 500;
+        }
+
+        .policy-text {
+            color: #666;
+        }
+
+        /* 统筹安排 */
+        .adjustment-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .adjustment-row {
+            display: flex;
+            align-items: flex-start;
+            font-size: 13px;
+        }
+
+        .adjustment-label {
+            color: #999;
+            min-width: 80px;
+            flex-shrink: 0;
+        }
+
+        .adjustment-value {
+            color: #555;
+            flex: 1;
+        }
+
+        /* 备注 */
+        .enrollment-notes {
+            margin-top: 14px;
+            padding: 12px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .notes-text {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 标签容器 */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-item {
+            padding: 8px 16px;
+            background-color: #ffebee;
+            color: #E53935;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        /* 划片范围卡片样式 */
+        .geographic-boundary-card {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(67, 206, 162, 0.3);
+        }
+
+        .geographic-boundary-card .card-title {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .geographic-boundary-card .title-text {
+            color: #ffffff;
+        }
+
+        .geographic-boundary-card .year-tag {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #185a9d;
+        }
+
+        .boundary-content {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .boundary-text {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .boundary-disclaimer {
+            text-align: center;
+            padding: 4px 0;
+        }
+
+        .disclaimer-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* 错误状态 */
+        .error-state {
+            text-align: center;
+            padding: 100px 20px;
+            color: #999;
+        }
+
+        .error-state h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* 响应式 - 模拟小程序宽度 */
+        @media (max-width: 500px) {
+            body {
+                padding: 0;
+            }
+            
+            .page-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- 学校选择器 -->
+        <div class="school-selector">
+            <div class="selector-label">选择学校预览：</div>
+            <select class="selector-dropdown" id="school-selector">
+                <option value="">-- 请选择学校 --</option>
+            </select>
+        </div>
+
+        <!-- 加载中 -->
+        <div class="loading" id="loading" style="display: none;">
+            <text>加载中...</text>
+        </div>
+
+        <!-- 学校详情内容 -->
+        <div id="detail-content" style="display: none;">
+            <!-- 头部卡片 -->
+            <div class="header-card">
+                <div class="school-header">
+                    <text class="school-name" id="school-name"></text>
+                    <div class="school-type-badge" id="school-type">公办</div>
+                </div>
+                <div class="school-location">
+                    <text class="location-icon">📍</text>
+                    <text id="school-location"></text>
+                </div>
+            </div>
+
+            <!-- 基本信息卡片 -->
+            <div class="info-card">
+                <div class="card-title">
+                    <text class="title-icon">🏫</text>
+                    <text class="title-text">基本信息</text>
+                </div>
+                <div class="info-list" id="basic-info-list"></div>
+            </div>
+
+            <!-- 招生信息卡片已移除 -->
+
+            <!-- 学校简介卡片 -->
+            <div class="info-card" id="school-intro-card" style="display: none;">
+                <div class="card-title">
+                    <text class="title-icon">📖</text>
+                    <text class="title-text">学校简介</text>
+                </div>
+                <div class="intro-description" id="intro-description"></div>
+                <div class="features-section" id="features-section" style="display: none;">
+                    <div class="section-title">办学特色</div>
+                    <div class="features-list" id="features-list"></div>
+                </div>
+                <div class="faculty-section" id="faculty-section" style="display: none;">
+                    <div class="section-title">师资情况</div>
+                    <text class="faculty-text" id="faculty-text"></text>
+                </div>
+            </div>
+
+            <!-- 学校规模卡片 -->
+            <div class="info-card" id="school-scale-card" style="display: none;">
+                <div class="card-title">
+                    <text class="title-icon">📊</text>
+                    <text class="title-text">学校规模</text>
+                </div>
+                <div class="scale-grid" id="scale-grid"></div>
+            </div>
+
+            <!-- 划片范围卡片 -->
+            <div class="info-card geographic-boundary-card" id="geographic-boundary-card" style="display: none;">
+                <div class="card-title">
+                    <text class="title-icon">🗺️</text>
+                    <text class="title-text">招生划片范围</text>
+                    <text class="year-tag" id="boundary-year" style="display: none;"></text>
+                </div>
+                <div class="boundary-content" id="boundary-content"></div>
+                <div class="boundary-disclaimer" id="boundary-disclaimer">
+                    <text class="disclaimer-text">📌 划片范围仅供参考，以教育部门当年公布为准</text>
+                </div>
+            </div>
+
+            <!-- 学区信息卡片 -->
+            <div class="info-card" id="enrollment-data-card" style="display: none;">
+                <div class="card-title">
+                    <text class="title-icon">🎯</text>
+                    <text class="title-text">学区信息</text>
+                    <text class="year-tag" id="enrollment-year" style="display: none;"></text>
+                </div>
+                
+                <!-- 对口小区 -->
+                <div class="enrollment-section" id="catchment-section" style="display: none;">
+                    <div class="section-title">对口小区</div>
+                    <div class="community-list" id="community-list"></div>
+                </div>
+                
+                <!-- 招生优先级 -->
+                <div class="enrollment-section" id="priority-section" style="display: none;">
+                    <div class="section-title">招生优先级</div>
+                    <div class="priority-list" id="priority-list"></div>
+                </div>
+                
+                <!-- 招生计划 -->
+                <div class="enrollment-section" id="capacity-section" style="display: none;">
+                    <div class="section-title">招生计划</div>
+                    <div class="capacity-grid" id="capacity-grid"></div>
+                    <div class="overflow-policy" id="overflow-policy" style="display: none;">
+                        <text class="policy-label">统筹政策：</text>
+                        <text class="policy-text" id="overflow-text"></text>
+                    </div>
+                </div>
+                
+                <!-- 统筹安排 -->
+                <div class="enrollment-section" id="adjustment-section" style="display: none;">
+                    <div class="section-title">统筹安排</div>
+                    <div class="adjustment-info" id="adjustment-info"></div>
+                </div>
+                
+                <!-- 备注 -->
+                <div class="enrollment-notes" id="enrollment-notes" style="display: none;">
+                    <text class="notes-text" id="notes-text"></text>
+                </div>
+            </div>
+
+            <!-- 学校标签 -->
+            <div class="info-card" id="tags-card" style="display: none;">
+                <div class="card-title">
+                    <text class="title-icon">🏷️</text>
+                    <text class="title-text">学校标签</text>
+                </div>
+                <div class="tags-container" id="tags-container"></div>
+            </div>
+        </div>
+
+        <!-- 错误状态 -->
+        <div class="error-state" id="error-state" style="display: none;">
+            <h3>学校信息不存在</h3>
+            <p>请选择其他学校</p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+        let schools = [];
+
+        // 获取URL参数
+        function getUrlParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name);
+        }
+
+        // 设置URL参数
+        function setUrlParam(name, value) {
+            const url = new URL(window.location);
+            url.searchParams.set(name, value);
+            window.history.replaceState({}, '', url);
+        }
+
+        // 加载学校列表
+        async function loadSchools() {
+            try {
+                const response = await fetch(`${API_BASE}/api/schools`);
+                const result = await response.json();
+                
+                if (result.code === 200) {
+                    schools = result.data;
+                    renderSchoolSelector();
+                    
+                    // 检查URL参数
+                    const schoolId = getUrlParam('school_id');
+                    if (schoolId) {
+                        document.getElementById('school-selector').value = schoolId;
+                        loadSchoolDetail(schoolId);
+                    }
+                }
+            } catch (error) {
+                console.error('加载学校列表失败:', error);
+            }
+        }
+
+        // 渲染学校选择器
+        function renderSchoolSelector() {
+            const selector = document.getElementById('school-selector');
+            
+            schools.forEach(school => {
+                const option = document.createElement('option');
+                option.value = school.school_id;
+                option.textContent = school.school_name;
+                selector.appendChild(option);
+            });
+
+            selector.addEventListener('change', (e) => {
+                const schoolId = e.target.value;
+                if (schoolId) {
+                    setUrlParam('school_id', schoolId);
+                    loadSchoolDetail(schoolId);
+                } else {
+                    document.getElementById('detail-content').style.display = 'none';
+                    document.getElementById('error-state').style.display = 'none';
+                }
+            });
+        }
+
+        // 加载学校详情
+        async function loadSchoolDetail(schoolId) {
+            const loading = document.getElementById('loading');
+            const detailContent = document.getElementById('detail-content');
+            const errorState = document.getElementById('error-state');
+
+            loading.style.display = 'flex';
+            detailContent.style.display = 'none';
+            errorState.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/schools/${schoolId}`);
+                const result = await response.json();
+
+                loading.style.display = 'none';
+
+                if (result.code === 200 && result.data) {
+                    renderSchoolDetail(result.data);
+                    detailContent.style.display = 'block';
+                } else {
+                    errorState.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('加载学校详情失败:', error);
+                loading.style.display = 'none';
+                errorState.style.display = 'block';
+            }
+        }
+
+        // 渲染学校详情
+        function renderSchoolDetail(school) {
+            // 头部信息
+            document.getElementById('school-name').textContent = school.school_name;
+            
+            const schoolType = school.basic_info?.school_type || school.school_type || '公办';
+            const typeBadge = document.getElementById('school-type');
+            typeBadge.textContent = schoolType;
+            typeBadge.className = 'school-type-badge' + (schoolType === '民办' ? ' private' : '');
+            
+            document.getElementById('school-location').textContent = `${school.district} · ${school.town}`;
+
+            // 基本信息
+            const basicInfoList = document.getElementById('basic-info-list');
+            basicInfoList.innerHTML = '';
+            
+            const basicItems = [
+                { label: '创办年月', value: school.basic_info?.founded_year },
+                { label: '学校性质', value: school.basic_info?.school_type },
+                { label: '学校地址', value: school.basic_info?.address, className: 'address' },
+                { label: '所属区域', value: school.district },
+                { label: '所属乡镇', value: school.town }
+            ];
+
+            basicItems.forEach(item => {
+                if (item.value) {
+                    const div = document.createElement('div');
+                    div.className = 'info-item';
+                    div.innerHTML = `
+                        <text class="item-label">${item.label}</text>
+                        <text class="item-value${item.className ? ' ' + item.className : ''}">${item.value}</text>
+                    `;
+                    basicInfoList.appendChild(div);
+                }
+            });
+
+            // 招生信息相关代码已移除（enrollment_info 字段已从数据中删除）
+
+            // 学校简介
+            const introCard = document.getElementById('school-intro-card');
+            if (school.school_intro) {
+                introCard.style.display = 'block';
+
+                const descSection = document.getElementById('intro-description');
+                if (school.school_intro.description) {
+                    descSection.innerHTML = `<text class="description-text">${school.school_intro.description}</text>`;
+                }
+
+                const featuresSection = document.getElementById('features-section');
+                if (school.school_intro.features && school.school_intro.features.length > 0) {
+                    featuresSection.style.display = 'block';
+                    const featuresList = document.getElementById('features-list');
+                    featuresList.innerHTML = school.school_intro.features.map(f => `
+                        <div class="feature-item">
+                            <text class="feature-dot">●</text>
+                            <text>${f}</text>
+                        </div>
+                    `).join('');
+                } else {
+                    featuresSection.style.display = 'none';
+                }
+
+                const facultySection = document.getElementById('faculty-section');
+                if (school.school_intro.faculty) {
+                    facultySection.style.display = 'block';
+                    document.getElementById('faculty-text').textContent = school.school_intro.faculty;
+                } else {
+                    facultySection.style.display = 'none';
+                }
+            } else {
+                introCard.style.display = 'none';
+            }
+
+            // 学校规模
+            const scaleCard = document.getElementById('school-scale-card');
+            if (school.school_scale) {
+                scaleCard.style.display = 'block';
+                const avgClassSize = school.school_scale.classes > 0 
+                    ? Math.floor(school.school_scale.students / school.school_scale.classes) 
+                    : 0;
+                
+                document.getElementById('scale-grid').innerHTML = `
+                    <div class="scale-item">
+                        <text class="scale-value">${school.school_scale.classes}</text>
+                        <text class="scale-label">班级数</text>
+                    </div>
+                    <div class="scale-item">
+                        <text class="scale-value">${school.school_scale.students}</text>
+                        <text class="scale-label">学生数</text>
+                    </div>
+                    <div class="scale-item">
+                        <text class="scale-value">${avgClassSize}</text>
+                        <text class="scale-label">平均班额</text>
+                    </div>
+                `;
+            } else {
+                scaleCard.style.display = 'none';
+            }
+
+            // 划片范围卡片 (新增)
+            const boundaryCard = document.getElementById('geographic-boundary-card');
+            if (school.enrollment_data && school.enrollment_data.data && school.enrollment_data.data.geographic_boundary) {
+                boundaryCard.style.display = 'block';
+                const boundary = school.enrollment_data.data.geographic_boundary;
+                
+                // 年份标签
+                const yearTag = document.getElementById('boundary-year');
+                if (school.enrollment_data.year) {
+                    yearTag.textContent = school.enrollment_data.year + '年';
+                    yearTag.style.display = 'inline';
+                } else {
+                    yearTag.style.display = 'none';
+                }
+                
+                // 划片范围描述
+                const boundaryContent = document.getElementById('boundary-content');
+                const description = boundary.description || boundary.raw_text || '';
+                boundaryContent.innerHTML = `<text class="boundary-text">${description}</text>`;
+            } else {
+                boundaryCard.style.display = 'none';
+            }
+
+            // 学区信息 (新增)
+            const enrollmentDataCard = document.getElementById('enrollment-data-card');
+            if (school.enrollment_data && school.enrollment_data.data) {
+                enrollmentDataCard.style.display = 'block';
+                const data = school.enrollment_data.data;
+
+                // 年份标签
+                const yearTag = document.getElementById('enrollment-year');
+                if (school.enrollment_data.year) {
+                    yearTag.textContent = school.enrollment_data.year + '年';
+                    yearTag.style.display = 'inline';
+                } else {
+                    yearTag.style.display = 'none';
+                }
+
+                // 对口小区
+                const catchmentSection = document.getElementById('catchment-section');
+                if (data.catchment_scope && data.catchment_scope.communities) {
+                    catchmentSection.style.display = 'block';
+                    const communityList = document.getElementById('community-list');
+                    communityList.innerHTML = data.catchment_scope.communities.map(c => {
+                        const stabilityClass = c.admission_stability === '高' ? 'high' : 
+                                              c.admission_stability === '中' ? 'medium' : 'low';
+                        const stabilityText = c.admission_stability === '高' ? '录取稳定' : 
+                                            c.admission_stability === '中' ? '基本稳定' : '可能统筹';
+                        const adjustmentNote = c.historical_adjustment?.has_occurred 
+                            ? `<text class="adjustment-note">（${c.historical_adjustment.description}）</text>` 
+                            : '';
+                        
+                        return `
+                            <div class="community-item">
+                                <div class="community-name">
+                                    <text class="community-dot">●</text>
+                                    <text>${c.name}</text>
+                                </div>
+                                <div class="community-stability">
+                                    <text class="stability-tag ${stabilityClass}">${stabilityText}</text>
+                                    ${adjustmentNote}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    catchmentSection.style.display = 'none';
+                }
+
+                // 招生优先级
+                const prioritySection = document.getElementById('priority-section');
+                if (data.enrollment_priority_rules && data.enrollment_priority_rules.length > 0) {
+                    prioritySection.style.display = 'block';
+                    const priorityList = document.getElementById('priority-list');
+                    priorityList.innerHTML = data.enrollment_priority_rules.map(p => {
+                        const conditions = [];
+                        if (p.conditions.hukou) conditions.push(`户口: ${p.conditions.hukou}`);
+                        if (p.conditions.property) conditions.push(`房产: ${p.conditions.property}`);
+                        if (p.conditions.residence_years) conditions.push(`居住年限: ${p.conditions.residence_years}`);
+                        if (p.conditions.points) conditions.push(`积分: ${p.conditions.points}`);
+                        
+                        return `
+                            <div class="priority-item">
+                                <div class="priority-header">
+                                    <text class="priority-num">${p.priority}</text>
+                                    <text class="priority-label">${p.label}</text>
+                                </div>
+                                <div class="priority-conditions">
+                                    ${conditions.map(c => `<text class="condition-tag">${c}</text>`).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    prioritySection.style.display = 'none';
+                }
+
+                // 招生计划
+                const capacitySection = document.getElementById('capacity-section');
+                if (data.capacity_constraints) {
+                    capacitySection.style.display = 'block';
+                    const capacityGrid = document.getElementById('capacity-grid');
+                    capacityGrid.innerHTML = `
+                        <div class="capacity-item">
+                            <text class="capacity-value">${data.capacity_constraints.planned_classes}</text>
+                            <text class="capacity-label">计划班级</text>
+                        </div>
+                        <div class="capacity-item">
+                            <text class="capacity-value">${data.capacity_constraints.max_students}</text>
+                            <text class="capacity-label">最大招生</text>
+                        </div>
+                    `;
+
+                    const overflowPolicy = document.getElementById('overflow-policy');
+                    if (data.capacity_constraints.overflow_handling) {
+                        overflowPolicy.style.display = 'block';
+                        document.getElementById('overflow-text').textContent = data.capacity_constraints.overflow_handling;
+                    } else {
+                        overflowPolicy.style.display = 'none';
+                    }
+                } else {
+                    capacitySection.style.display = 'none';
+                }
+
+                // 统筹安排
+                const adjustmentSection = document.getElementById('adjustment-section');
+                if (data.adjustment_policy && data.adjustment_policy.enabled) {
+                    adjustmentSection.style.display = 'block';
+                    const adjustmentInfo = document.getElementById('adjustment-info');
+                    let html = `
+                        <div class="adjustment-row">
+                            <text class="adjustment-label">触发条件：</text>
+                            <text class="adjustment-value">${data.adjustment_policy.trigger_condition}</text>
+                        </div>
+                    `;
+                    if (data.adjustment_policy.target_schools_strategy) {
+                        html += `
+                            <div class="adjustment-row">
+                                <text class="adjustment-label">统筹策略：</text>
+                                <text class="adjustment-value">${data.adjustment_policy.target_schools_strategy}</text>
+                            </div>
+                        `;
+                    }
+                    adjustmentInfo.innerHTML = html;
+                } else {
+                    adjustmentSection.style.display = 'none';
+                }
+
+                // 备注
+                const notesSection = document.getElementById('enrollment-notes');
+                if (data.notes) {
+                    notesSection.style.display = 'block';
+                    document.getElementById('notes-text').textContent = `📌 ${data.notes}`;
+                } else {
+                    notesSection.style.display = 'none';
+                }
+
+            } else {
+                enrollmentDataCard.style.display = 'none';
+            }
+
+            // 学校标签
+            const tagsCard = document.getElementById('tags-card');
+            if (school.tags && school.tags.length > 0) {
+                tagsCard.style.display = 'block';
+                document.getElementById('tags-container').innerHTML = school.tags.map(tag => 
+                    `<text class="tag-item">${tag}</text>`
+                ).join('');
+            } else {
+                tagsCard.style.display = 'none';
+            }
+        }
+
+        // 初始化
+        loadSchools();
+    </script>
+</body>
+</html>

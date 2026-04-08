@@ -1,0 +1,73 @@
+instruction: |
+  请分析用户问题，并规划需要调用的Agent，返回JSON。
+  Agent 只能从以下列表中选择：
+  - SchoolIntroAgent
+  - EnrollmentJudgeAgent
+  只返回JSON，不要输出多余内容。
+
+intro_templates:
+  - "{school}怎么样？"
+  - "介绍一下{school}"
+  - "{school}整体情况如何？"
+  - "{school}教学质量好不好？"
+  - "{school}口碑怎么样？"
+  - "{school}靠谱吗？"
+  - "{school}值不值得读？"
+  - "想了解下{school}"
+  - "{school}好不好？"
+  - "{school}这个学校如何？"
+
+district_templates:
+  - "{school}对口哪些小区？"
+  - "{school}学区房有哪些？"
+  - "{school}学区范围是哪里？"
+  - "哪些小区能上{school}？"
+  - "{school}对口小区怎么划？"
+  - "{school}学区房要求是什么？"
+  - "{school}学区严格吗？"
+  - "{school}对口范围"
+  - "{school}附近哪些小区能读？"
+  - "{school}学区怎么查？"
+
+path_templates:
+  - "{school}毕业后怎么升初中？"
+  - "{school}对口初中是哪所？"
+  - "{school}升学路径是怎样的？"
+  - "{school}小升初怎么走？"
+  - "{school}毕业去向"
+  - "{school}升学情况如何？"
+  - "{school}升学稳定吗？"
+  - "{school}升学规则"
+  - "{school}对口初中情况"
+  - "{school}后面读哪所初中？"
+
+judge_templates:
+  - "我家孩子6岁，户口在安亭，能不能上{school}？"
+  - "房子在{school}学区，户口不一致可以上吗？"
+  - "{school}必须人户一致吗？"
+  - "五年一户影响{school}入学吗？"
+  - "房子买了三年，能不能读{school}？"
+  - "这种条件能不能上{school}？"
+  - "{school}入学条件严格吗？"
+  - "非本地户口能上{school}吗？"
+  - "{school}怎么判定入学资格？"
+  - "{school}好不好进？"
+
+dual_templates:
+  - "{school}怎么样？我家孩子条件能不能上？"
+  - "想了解下{school}，顺便问下能不能读？"
+  - "{school}好不好？入学条件严不严？"
+  - "{school}情况如何？我们这种条件可以吗？"
+  - "{school}介绍下，另外资格够不够？"
+  - "{school}咋样，能不能上？"
+  - "{school}行不行，我家这种情况呢？"
+  - "看中{school}，条件够吗？"
+  - "{school}好不好进？"
+  - "{school}值不值，能不能读？"
+
+fallback_templates:
+  - "这个小学怎么样？"
+  - "小学好不好进？"
+  - "这种条件能不能上？"
+  - "小学入学条件严格吗？"
+  - "现在小学难不难进？"

@@ -1,0 +1,501 @@
+{"messages":[{"role":"user","content":"温度高2度"},{"role":"assistant","content":"{\"domain\": \"AC\", \"intent\": \"increase_ac_temperature\", \"slots\": {\"value\": \"2\"}}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中方泰小学，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上同济大学附属实验小学？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上方泰小学？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下黄渡第二小学"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在同济大学附属嘉定实验小学学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下安亭小学"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上黄渡第二小学？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读安亭小学？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下黄渡小学"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上安亭师范附属小学？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响黄渡小学入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下春申小学"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响春申小学入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上方泰小学？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下方泰小学"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上上海外国语大学嘉定外国语学校？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中同济大学附属嘉定实验小学，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上春申小学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下安亭小学"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上安亭师范附属小学？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响安亭小学入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上黄渡第二小学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上同济大学附属实验小学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上紫荆小学？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在同济大学附属实验小学学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上安亭小学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上同济大学附属嘉定实验小学？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下安亭师范附属小学"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上黄渡小学？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上上海外国语大学嘉定外国语学校？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上同济大学附属嘉定实验小学？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中黄渡小学，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响黄渡第二小学入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上黄渡小学？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下同济大学附属实验小学，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响紫荆小学入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下黄渡第二小学，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上同济大学附属嘉定实验小学？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下方泰小学，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中安亭师范附属小学，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下安亭师范附属小学，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读上海外国语大学嘉定外国语学校？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上紫荆小学？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在春申小学学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上安亭师范附属小学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下安亭师范附属小学"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响方泰小学入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上黄渡第二小学？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上春申小学？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上安亭小学？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下安亭小学，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读黄渡小学？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中安亭小学，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上黄渡第二小学？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上上海外国语大学嘉定外国语学校吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在安亭师范附属小学学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下紫荆小学，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读同济大学附属实验小学？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上同济大学附属实验小学？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下春申小学"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上安亭小学？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响安亭师范附属小学入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学升学情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上安亭师范附属小学？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下黄渡第二小学"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中同济大学附属实验小学，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上紫荆小学？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读同济大学附属嘉定实验小学？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在黄渡第二小学学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上同济大学附属嘉定实验小学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读紫荆小学？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下紫荆小学"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读安亭师范附属小学？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上同济大学附属实验小学？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下上海外国语大学嘉定外国语学校，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下上海外国语大学嘉定外国语学校"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在方泰小学学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下同济大学附属嘉定实验小学"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中春申小学，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下春申小学，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下上海外国语大学嘉定外国语学校"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中紫荆小学，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在紫荆小学学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在上海外国语大学嘉定外国语学校学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下同济大学附属嘉定实验小学"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中黄渡第二小学，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下同济大学附属实验小学"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响同济大学附属嘉定实验小学入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读春申小学？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学咋样，能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学小升初怎么走？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上上海外国语大学嘉定外国语学校？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学情况如何？我们这种条件可以吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响同济大学附属实验小学入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读黄渡第二小学？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下黄渡小学，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "我家孩子6岁，户口在安亭，能不能上黄渡小学？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学学区怎么查？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学怎么样？我家孩子条件能不能上？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "看中上海外国语大学嘉定外国语学校，条件够吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学学区严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在黄渡小学学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上方泰小学？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学值不值，能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学教学质量好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校升学稳定吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上方泰小学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学后面读哪所初中？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学介绍下，另外资格够不够？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上黄渡小学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学整体情况如何？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "非本地户口能上紫荆小学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "介绍一下黄渡小学"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学行不行，我家这种情况呢？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学毕业去向"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下同济大学附属嘉定实验小学，顺便问下能不能读？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子在安亭小学学区，户口不一致可以上吗？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学升学规则"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学对口小区怎么划？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校值不值得读？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "房子买了三年，能不能读方泰小学？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭小学怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学对口范围"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校对口初中是哪所？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校怎么判定入学资格？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学口碑怎么样？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上安亭小学？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下方泰小学"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学入学条件严格吗？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学这个学校如何？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学必须人户一致吗？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "五年一户影响上海外国语大学嘉定外国语学校入学吗？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学毕业后怎么升初中？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下紫荆小学"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学好不好？入学条件严不严？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属实验小学学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "哪些小区能上春申小学？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学学区房有哪些？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "上海外国语大学嘉定外国语学校好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"上海外国语大学嘉定外国语学校\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学靠谱吗？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "安亭师范附属小学对口哪些小区？"}, {"role": "assistant", "content":"{\"school_name\": \"安亭师范附属小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "同济大学附属嘉定实验小学升学路径是怎样的？"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属嘉定实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡小学学区房要求是什么？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学好不好？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "想了解下同济大学附属实验小学"}, {"role": "assistant", "content":"{\"school_name\": \"同济大学附属实验小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "方泰小学对口初中情况"}, {"role": "assistant", "content":"{\"school_name\": \"方泰小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "春申小学好不好进？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"SchoolIntroAgent\", \"EnrollmentJudgeAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "黄渡第二小学学区范围是哪里？"}, {"role": "assistant", "content":"{\"school_name\": \"黄渡第二小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "紫荆小学附近哪些小区能读？"}, {"role": "assistant", "content":"{\"school_name\": \"紫荆小学\", \"planed_agent_name\": [\"SchoolIntroAgent\"]}"}]}
+{"messages": [{"role": "user", "content": "这种条件能不能上春申小学？"}, {"role": "assistant", "content":"{\"school_name\": \"春申小学\", \"planed_agent_name\": [\"EnrollmentJudgeAgent\"]}"}]}

@@ -1,0 +1,121 @@
+<view class="container">
+  <!-- 顶部安全区域 -->
+  <view class="safe-area-top"></view>
+
+  <!-- 聊天区域 -->
+  <scroll-view
+    scroll-y
+    class="chat-box"
+    scroll-with-animation
+    scroll-into-view="{{scrollToView}}"
+    enhanced="true"
+    show-scrollbar="false"
+  >
+    <!-- 欢迎消息 -->
+    <view class="welcome-section" wx:if="{{messages.length === 0}}">
+      <view class="welcome-icon">🎓</view>
+      <view class="welcome-title">嘉定区入学助手</view>
+      <view class="welcome-desc">我可以帮您解答嘉定区小学升学择校相关问题</view>
+      
+      <!-- 服务范围提示 -->
+      <view class="service-scope-notice">
+        <view class="scope-icon">📢</view>
+        <view class="scope-text">当前版本支持：嘉定区小学查询</view>
+      </view>
+      
+      <view class="quick-questions">
+        <view class="quick-title">💡 试试问我</view>
+        <view 
+          class="quick-item" 
+          wx:for="{{quickQuestions}}" 
+          wx:key="index"
+          bindtap="onQuickQuestion"
+          data-question="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 聊天消息 -->
+    <block wx:for="{{messages}}" wx:key="id">
+      <view id="msg-{{item.id}}" class="message {{item.role}}">
+        <!-- AI头像 -->
+        <view class="avatar ai-avatar" wx:if="{{item.role === 'ai'}}">
+          <text>🤖</text>
+        </view>
+        
+        <!-- 消息气泡 -->
+        <view class="bubble-wrapper">
+          <view class="bubble">
+            <rich-text nodes="{{item.nodes}}"></rich-text>
+          </view>
+          <view class="message-time" wx:if="{{item.time}}">
+            {{item.time}}
+          </view>
+        </view>
+        
+        <!-- 用户头像 -->
+        <view class="avatar user-avatar" wx:if="{{item.role === 'user'}}">
+          <text>👤</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 正在输入提示 -->
+    <view class="typing-indicator" wx:if="{{isTyping}}">
+      <view class="avatar ai-avatar">
+        <text>🤖</text>
+      </view>
+      <view class="typing-bubble">
+        <view class="typing-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Hints推荐区域 -->
+    <view class="hints-container" wx:if="{{currentHints.length > 0 && !isTyping}}">
+      <view class="hints-title">💡 您可能还想了解</view>
+      <view class="hints-list">
+        <view 
+          class="hint-item" 
+          wx:for="{{currentHints}}" 
+          wx:key="index"
+          data-hint="{{item}}"
+          bindtap="onHintTap"
+        >
+          <text class="hint-icon">📌</text>
+          <text class="hint-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部占位 -->
+    <view class="chat-bottom-placeholder"></view>
+  </scroll-view>
+
+  <!-- 固定底部输入栏 -->
+  <view class="input-bar">
+    <view class="input-wrapper">
+      <input
+        class="input"
+        placeholder="请输入升学问题..."
+        placeholder-class="input-placeholder"
+        value="{{inputValue}}"
+        bindinput="onInput"
+        confirm-type="send"
+        bindconfirm="sendMessage"
+        adjust-position="{{true}}"
+      />
+    </view>
+    <button class="share-btn" bindtap="onShareChat" wx:if="{{messages.length > 0}}">
+      <text class="share-icon">🔄</text>
+    </button>
+    <button class="send-btn {{inputValue ? 'active' : ''}}" bindtap="sendMessage" disabled="{{!inputValue || isTyping}}">
+      <text class="send-icon">📤</text>
+    </button>
+  </view>
+</view>

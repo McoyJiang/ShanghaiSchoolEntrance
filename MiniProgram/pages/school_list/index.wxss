@@ -1,0 +1,402 @@
+/* pages/school/index.wxss */
+
+/* ==================== */
+/* 页面容器 */
+/* ==================== */
+page {
+  background-color: #f5f5f5;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  box-sizing: border-box;
+}
+
+/* 安全区域 */
+.safe-area-top {
+  height: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  height: env(safe-area-inset-bottom);
+}
+
+/* ==================== */
+/* 筛选区域 */
+/* ==================== */
+.filter-section {
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+  padding-top: calc(20rpx + env(safe-area-inset-top));
+  box-sizing: border-box;
+}
+
+/* picker组件占满可用空间 */
+.filter-bar picker {
+  flex: 1;
+  width: 0;
+}
+
+.filter-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 20rpx;
+  background-color: #f7f7f7;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #666;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.filter-item.active {
+  background-color: rgba(229, 57, 53, 0.1);
+  color: #E53935;
+}
+
+.filter-item .arrow {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: #999;
+}
+
+/* 筛选提示 */
+.filter-tip {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%);
+  border-top: 1rpx solid #ffe082;
+}
+
+.tip-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.tip-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #856404;
+}
+
+.tip-clear {
+  font-size: 26rpx;
+  color: #E53935;
+  padding: 8rpx 20rpx;
+  background-color: rgba(229, 57, 53, 0.1);
+  border-radius: 20rpx;
+}
+
+/* ==================== */
+/* 骨架屏 */
+/* ==================== */
+.skeleton-container {
+  padding: 20rpx;
+}
+
+.skeleton-card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.skeleton-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.skeleton-title {
+  width: 300rpx;
+  height: 40rpx;
+  border-radius: 8rpx;
+}
+
+.skeleton-badge {
+  width: 80rpx;
+  height: 40rpx;
+  border-radius: 8rpx;
+}
+
+.skeleton-content {
+  margin-bottom: 20rpx;
+}
+
+.skeleton-line {
+  width: 100%;
+  height: 32rpx;
+  border-radius: 6rpx;
+  margin-bottom: 12rpx;
+}
+
+.skeleton-line.short {
+  width: 70%;
+}
+
+.skeleton-tags {
+  display: flex;
+  gap: 12rpx;
+}
+
+.skeleton-tag {
+  width: 120rpx;
+  height: 48rpx;
+  border-radius: 8rpx;
+}
+
+/* 骨架屏动画 */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+/* ==================== */
+/* 列表头部 */
+/* ==================== */
+.list-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 30rpx;
+}
+
+.count-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.count-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.count-num {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #E53935;
+}
+
+/* ==================== */
+/* 学校卡片 */
+/* ==================== */
+.school-list {
+  width: 100%;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+.school-card {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 20rpx 24rpx 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.school-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+  background: linear-gradient(180deg, #E53935 0%, #D32F2F 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.school-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  background-color: #fafafa;
+}
+
+.school-card:active::before {
+  opacity: 1;
+}
+
+/* 卡片内容区 */
+.card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 学校名称行 */
+.school-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.school-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+  margin-right: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.school-type-badge {
+  padding: 6rpx 16rpx;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #388e3c;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.school-type-badge.private {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  color: #f57c00;
+}
+
+/* 位置和创办信息行 */
+.school-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.meta-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.meta-text {
+  color: #666;
+}
+
+/* 地址信息 */
+.school-address {
+  display: flex;
+  align-items: center;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.address-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+  flex-shrink: 0;
+}
+
+.address-text {
+  font-size: 24rpx;
+  color: #888;
+  flex: 1;
+}
+
+/* 右侧箭头 */
+.card-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.arrow-icon {
+  font-size: 40rpx;
+  color: #ccc;
+  font-weight: 300;
+}
+
+/* ==================== */
+/* 空状态 */
+/* ==================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.empty-tip {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+}
+
+.empty-btn {
+  padding: 20rpx 60rpx;
+  background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(229, 57, 53, 0.3);
+}
+
+/* ==================== */
+/* 列表底部 */
+/* ==================== */
+.list-footer {
+  text-align: center;
+  padding: 40rpx;
+  color: #999;
+  font-size: 26rpx;
+}
+
+/* ==================== */
+/* 文字省略 */
+/* ==================== */
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

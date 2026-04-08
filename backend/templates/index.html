@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>上海求学助手</title>
+
+    <!-- Markdown 渲染 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        h2 {
+            margin-top: 0;
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .session-info {
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: #999;
+            font-family: monospace;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 12px;
+        }
+        
+        input {
+            flex: 1;
+            padding: 14px 16px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        input:focus {
+            border-color: #E53935;
+        }
+        
+        button {
+            padding: 14px 28px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        /* 登录区域样式 */
+        
+        .login-container {
+            display: none;
+            padding: 30px 0;
+        }
+        
+        .login-container.active {
+            display: block;
+        }
+        
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-title h3 {
+            font-size: 20px;
+            color: #333;
+            margin: 0 0 8px 0;
+        }
+        
+        .login-title p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+        
+        .login-form {
+            max-width: 350px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        
+        .form-group input {
+            width: 100%;
+        }
+        
+        .login-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .login-error {
+            color: #e74c3c;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 12px;
+            display: none;
+        }
+        
+        .login-error.active {
+            display: block;
+        }
+        /* 用户信息区域 */
+        
+        .user-info {
+            display: none;
+            background: #f8f9ff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-info.active {
+            display: flex;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #E53935 0%, #D32F2F 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .user-details {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .user-id {
+            font-size: 11px;
+            color: #999;
+            font-family: monospace;
+        }
+        
+        .logout-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .logout-btn:hover {
+            background: #e0e0e0;
+        }
+        /* 聊天区域 */
+        
+        .chat-container {
+            display: none;
+        }
+        
+        .chat-container.active {
+            display: block;
+        }
+        /* 状态提示 */
+        
+        .status-bar {
+            margin-top: 16px;
+            padding: 10px 16px;
+            background: #ffebee;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #E53935;
+            display: none;
+        }
+        
+        .status-bar.active {
+            display: block;
+        }
+        /* 回答区域 */
+        
+        .answer-container {
+            margin-top: 24px;
+        }
+        
+        .answer {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.8;
+            color: #333;
+            min-height: 100px;
+        }
+        
+        .answer h1,
+        .answer h2,
+        .answer h3 {
+            margin-top: 16px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .answer p {
+            margin: 12px 0;
+        }
+        
+        .answer ul,
+        .answer ol {
+            padding-left: 24px;
+        }
+        
+        .answer li {
+            margin: 6px 0;
+        }
+        
+        .answer code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .answer pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        
+        .answer pre code {
+            background: none;
+            padding: 0;
+        }
+        /* Hints 推荐区域 */
+        
+        .hints-container {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .hints-container.active {
+            display: block;
+        }
+        
+        .hints-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .hints-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .hint-item {
+            padding: 14px 18px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff5f5 100%);
+            border: 1px solid #e8e0ff;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #444;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.5;
+        }
+        
+        .hint-item:hover {
+            background: linear-gradient(135deg, #f0f2ff 0%, #ffe8e8 100%);
+            border-color: #667eea;
+            transform: translateX(4px);
+        }
+        
+        .hint-item:active {
+            transform: translateX(2px);
+        }
+        /* 聊天历史 */
+        
+        .chat-history {
+            margin-bottom: 20px;
+        }
+        
+        .chat-message {
+            margin-bottom: 16px;
+            display: flex;
+        }
+        
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+        
+        .chat-message .bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .chat-message.user .bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .chat-message.ai .bubble {
+            background: #f0f0f0;
+            color: #333;
+            border-bottom-left-radius: 4px;
+        }
+        /* 清空对话按钮 */
+        
+        .clear-btn {
+            background: #f0f0f0;
+            color: #666;
+            font-size: 14px;
+            padding: 8px 16px;
+            margin-bottom: 16px;
+        }
+        
+        .clear-btn:hover {
+            background: #e0e0e0;
+        }
+        /* 游客模式提示 */
+        
+        .guest-mode {
+            text-align: center;
+            margin-top: 16px;
+        }
+        
+        .guest-mode a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .guest-mode a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🏫 上海求学助手</h2>
+
+        <!-- 登录区域 -->
+        <div class="login-container" id="login-container">
+            <div class="login-title">
+                <h3>欢迎登录</h3>
+                <p>登录后可享受个性化服务，对话记录将持久保存</p>
+            </div>
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" placeholder="请输入用户名" required />
+                </div>
+                <div class="form-group">
+                    <label for="nickname">昵称（可选）</label>
+                    <input type="text" id="nickname" placeholder="请输入昵称" />
+                </div>
+                <button type="submit" class="login-btn" id="login-btn">登录</button>
+                <div class="login-error" id="login-error"></div>
+                <div class="guest-mode">
+                    <a href="#" id="guest-link">以游客模式继续</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- 用户信息区域 -->
+        <div class="user-info" id="user-info">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <div class="user-details">
+                <div class="user-name" id="user-name">用户</div>
+                <div class="user-id" id="user-id-display">ID: --</div>
+            </div>
+            <button class="logout-btn" id="logout-btn">退出</button>
+        </div>
+
+        <!-- 聊天区域 -->
+        <div class="chat-container" id="chat-container">
+            <div class="session-info" id="session-info">正在初始化会话...</div>
+
+            <button class="clear-btn" id="clear-btn" onclick="clearChat()">清空对话</button>
+
+            <!-- 聊天历史 -->
+            <div class="chat-history" id="chat-history"></div>
+
+            <!-- 输入区域 -->
+            <form id="query-form">
+                <div class="input-group">
+                    <input type="text" id="query-input" placeholder="例如：介绍下安亭小学" required />
+                    <button type="submit" id="submit-btn">发送</button>
+                </div>
+            </form>
+
+            <!-- 状态栏 -->
+            <div class="status-bar" id="status-bar"></div>
+
+            <!-- Hints 推荐区域 -->
+            <div class="hints-container" id="hints-container">
+                <div class="hints-title">💡 您可能还想了解</div>
+                <div class="hints-list" id="hints-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginContainer = document.getElementById("login-container");
+        const chatContainer = document.getElementById("chat-container");
+        const loginForm = document.getElementById("login-form");
+        const userInfo = document.getElementById("user-info");
+        const guestLink = document.getElementById("guest-link");
+        const logoutBtn = document.getElementById("logout-btn");
+        const form = document.getElementById("query-form");
+        const input = document.getElementById("query-input");
+        const submitBtn = document.getElementById("submit-btn");
+        const sessionInfoDiv = document.getElementById("session-info");
+        const statusBar = document.getElementById("status-bar");
+        const chatHistory = document.getElementById("chat-history");
+        const hintsContainer = document.getElementById("hints-container");
+        const hintsList = document.getElementById("hints-list");
+
+        let sessionId = null;
+        let currentAiBubble = null;
+
+        // 用户相关状态
+        let currentUser = {
+            openid: null,
+            token: null,
+            nickname: null
+        };
+
+        // 页面加载时检查登录状态
+        function init() {
+            const savedUser = localStorage.getItem('userInfo');
+            if (savedUser) {
+                try {
+                    const user = JSON.parse(savedUser);
+                    currentUser = user;
+                    showChatInterface();
+                    createSession();
+                } catch (e) {
+                    showLoginInterface();
+                }
+            } else {
+                showLoginInterface();
+            }
+        }
+
+        // 显示登录界面
+        function showLoginInterface() {
+            loginContainer.classList.add("active");
+            chatContainer.classList.remove("active");
+            userInfo.classList.remove("active");
+        }
+
+        // 显示聊天界面
+        function showChatInterface() {
+            loginContainer.classList.remove("active");
+            chatContainer.classList.add("active");
+
+            if (currentUser.openid) {
+                userInfo.classList.add("active");
+                updateUserDisplay();
+            } else {
+                userInfo.classList.remove("active");
+            }
+        }
+
+        // 更新用户显示
+        function updateUserDisplay() {
+            const userAvatar = document.getElementById("user-avatar");
+            const userName = document.getElementById("user-name");
+            const userIdDisplay = document.getElementById("user-id-display");
+
+            if (currentUser.nickname) {
+                userAvatar.textContent = currentUser.nickname.charAt(0).toUpperCase();
+                userName.textContent = currentUser.nickname;
+            } else if (currentUser.openid) {
+                userAvatar.textContent = currentUser.openid.charAt(0).toUpperCase();
+                userName.textContent = "用户";
+            }
+
+            if (currentUser.openid) {
+                userIdDisplay.textContent = `ID: ${currentUser.openid.substring(0, 8)}...`;
+            }
+        }
+
+        // 登录处理
+        loginForm.addEventListener("submit", async(e) => {
+            e.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const nickname = document.getElementById("nickname").value.trim() || username;
+            const loginError = document.getElementById("login-error");
+
+            if (!username) {
+                loginError.textContent = "请输入用户名";
+                loginError.classList.add("active");
+                return;
+            }
+
+            loginError.classList.remove("active");
+
+            try {
+                // 调用登录接口
+                // 由于Web端无法获取微信code，这里使用用户名作为模拟code
+                // 后端如果没有配置微信信息，会返回模拟数据
+                const response = await fetch("/api/user/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        code: "web_" + username, // 使用前缀标识为Web端登录
+                        userInfo: {
+                            nickname: nickname,
+                            avatar_url: ""
+                        }
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.code === 0 && result.data) {
+                    // 登录成功
+                    currentUser = {
+                        openid: result.data.openid,
+                        token: result.data.token,
+                        nickname: result.data.nickname || nickname
+                    };
+
+                    // 保存到本地存储
+                    localStorage.setItem('userInfo', JSON.stringify(currentUser));
+
+                    // 显示聊天界面
+                    showChatInterface();
+                    createSession();
+                } else {
+                    loginError.textContent = result.message || "登录失败";
+                    loginError.classList.add("active");
+                }
+            } catch (error) {
+                console.error("登录失败:", error);
+                loginError.textContent = "登录失败: " + error.message;
+                loginError.classList.add("active");
+            }
+        });
+
+        // 游客模式
+        guestLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            currentUser = {
+                openid: null,
+                token: null,
+                nickname: "游客"
+            };
+            showChatInterface();
+            createSession();
+        });
+
+        // 退出登录
+        logoutBtn.addEventListener("click", async() => {
+            if (currentUser.token) {
+                try {
+                    await fetch(`/api/user/logout?token=${encodeURIComponent(currentUser.token)}`, {
+                        method: "POST"
+                    });
+                } catch (e) {
+                    console.error("退出登录失败:", e);
+                }
+            }
+
+            // 清除本地存储
+            localStorage.removeItem('userInfo');
+            currentUser = {
+                openid: null,
+                token: null,
+                nickname: null
+            };
+
+            // 清空聊天历史
+            clearChat();
+
+            // 显示登录界面
+            showLoginInterface();
+        });
+
+        // 创建新会话（支持userId关联）
+        async function createSession() {
+            try {
+                const requestData = {};
+
+                // 如果已登录，传递userId实现持久化记忆
+                if (currentUser.openid) {
+                    requestData.user_id = currentUser.openid;
+                }
+
+                const response = await fetch("/api/session", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(requestData)
+                });
+
+                const data = await response.json();
+                sessionId = data.session_id;
+
+                let sessionText = `会话ID: ${sessionId.substring(0, 8)}...`;
+                if (currentUser.openid) {
+                    sessionText += ` (已登录)`;
+                } else {
+                    sessionText += ` (游客模式)`;
+                }
+                sessionInfoDiv.textContent = sessionText;
+            } catch (error) {
+                console.error("创建会话失败:", error);
+                sessionInfoDiv.textContent = "会话创建失败，请刷新页面重试";
+            }
+        }
+
+        // 清空对话
+        function clearChat() {
+            chatHistory.innerHTML = "";
+            hintsContainer.classList.remove("active");
+            hintsList.innerHTML = "";
+        }
+
+        // 添加用户消息
+        function addUserMessage(content) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = "chat-message user";
+            msgDiv.innerHTML = `<div class="bubble">${escapeHtml(content)}</div>`;
+            chatHistory.appendChild(msgDiv);
+            scrollToBottom();
+        }
+
+        // 添加AI消息（返回bubble元素用于流式更新）
+        function addAiMessage() {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = "chat-message ai";
+            msgDiv.innerHTML = `<div class="bubble"></div>`;
+            chatHistory.appendChild(msgDiv);
+            currentAiBubble = msgDiv.querySelector(".bubble");
+            scrollToBottom();
+            return currentAiBubble;
+        }
+
+        // 显示状态
+        function showStatus(message) {
+            statusBar.textContent = message;
+            statusBar.classList.add("active");
+        }
+
+        // 隐藏状态
+        function hideStatus() {
+            statusBar.classList.remove("active");
+        }
+
+        // 显示Hints
+        function showHints(hints) {
+            hintsList.innerHTML = "";
+            hints.forEach(hint => {
+                const hintItem = document.createElement("div");
+                hintItem.className = "hint-item";
+                hintItem.textContent = hint;
+                hintItem.onclick = () => {
+                    input.value = hint;
+                    form.dispatchEvent(new Event("submit"));
+                };
+                hintsList.appendChild(hintItem);
+            });
+            hintsContainer.classList.add("active");
+            scrollToBottom();
+        }
+
+        // 隐藏Hints
+        function hideHints() {
+            hintsContainer.classList.remove("active");
+            hintsList.innerHTML = "";
+        }
+
+        // 滚动到底部
+        function scrollToBottom() {
+            setTimeout(() => {
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: "smooth"
+                });
+            }, 100);
+        }
+
+        // HTML转义
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 解析SSE消息
+        function parseSSEMessages(buffer) {
+            const parsed = [];
+            const lines = buffer.split('\n');
+            const remaining = lines.pop() || "";
+
+            for (const line of lines) {
+                if (line.startsWith('data: ')) {
+                    try {
+                        const jsonStr = line.substring(6).trim();
+                        if (jsonStr) {
+                            const data = JSON.parse(jsonStr);
+                            parsed.push(data);
+                        }
+                    } catch (e) {
+                        console.warn('解析SSE数据失败:', line, e);
+                    }
+                }
+            }
+
+            return {
+                parsed,
+                remaining
+            };
+        }
+
+        // 查询提交
+        form.addEventListener("submit", async(e) => {
+            e.preventDefault();
+
+            const query = input.value.trim();
+            if (!query) return;
+
+            if (!sessionId) {
+                showStatus("请等待会话初始化完成...");
+                return;
+            }
+
+            // 隐藏之前的hints
+            hideHints();
+
+            // 添加用户消息
+            addUserMessage(query);
+
+            // 清空输入框
+            input.value = "";
+
+            // 禁用按钮
+            submitBtn.disabled = true;
+            submitBtn.textContent = "查询中...";
+
+            // 添加AI消息气泡
+            const aiBubble = addAiMessage();
+            let fullContent = "";
+
+            try {
+                // 构建请求数据
+                const requestData = {
+                    session_id: sessionId,
+                    query: query
+                };
+
+                // 如果已登录，传递userId实现持久化记忆
+                if (currentUser.openid) {
+                    requestData.user_id = currentUser.openid;
+                }
+
+                const response = await fetch("/api/query_stream", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "text/event-stream"
+                    },
+                    body: JSON.stringify(requestData)
+                });
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder("utf-8");
+
+                let buffer = "";
+
+                while (true) {
+                    const {
+                        value,
+                        done
+                    } = await reader.read();
+                    if (done) break;
+
+                    const chunk = decoder.decode(value, {
+                        stream: true
+                    });
+                    buffer += chunk;
+
+                    // 解析SSE消息
+                    const messages = parseSSEMessages(buffer);
+                    buffer = messages.remaining;
+
+                    for (const msg of messages.parsed) {
+                        const {
+                            type,
+                            data
+                        } = msg;
+
+                        switch (type) {
+                            case 'status':
+                                showStatus(data);
+                                break;
+
+                            case 'content':
+                                fullContent += data;
+                                aiBubble.innerHTML = marked.parse(fullContent);
+                                scrollToBottom();
+                                break;
+
+                            case 'hints':
+                                hideStatus();
+                                if (Array.isArray(data) && data.length > 0) {
+                                    showHints(data);
+                                }
+                                break;
+
+                            case 'done':
+                                hideStatus();
+                                console.log("回答完成");
+                                break;
+                        }
+                    }
+                }
+
+            } catch (error) {
+                console.error("查询失败:", error);
+                aiBubble.innerHTML = `<span style="color: red;">查询失败: ${error.message}</span>`;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "发送";
+                hideStatus();
+            }
+        });
+
+        // 初始化页面
+        init();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!--pages/school/index.wxml-->
+<view class="container">
+  <!-- 顶部安全区域 -->
+  <view class="safe-area-top"></view>
+
+  <!-- 筛选区域 -->
+  <view class="filter-section">
+    <view class="filter-bar">
+      <picker 
+        mode="selector" 
+        range="{{districts}}" 
+        value="{{districtIndex}}"
+        bindchange="onDistrictChange"
+      >
+        <view class="filter-item {{districtIndex > 0 ? 'active' : ''}}">
+          <text>{{districts[districtIndex]}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+      <picker 
+        mode="selector" 
+        range="{{towns}}" 
+        value="{{townIndex}}"
+        bindchange="onTownChange"
+      >
+        <view class="filter-item {{townIndex > 0 ? 'active' : ''}}">
+          <text>{{towns[townIndex]}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+      <picker 
+        mode="selector" 
+        range="{{types}}" 
+        value="{{typeIndex}}"
+        bindchange="onTypeChange"
+      >
+        <view class="filter-item {{typeIndex > 0 ? 'active' : ''}}">
+          <text>{{types[typeIndex]}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+      <picker 
+        mode="selector" 
+        range="{{periods}}" 
+        value="{{periodIndex}}"
+        bindchange="onPeriodChange"
+      >
+        <view class="filter-item {{periodIndex > 0 ? 'active' : ''}}">
+          <text>{{periods[periodIndex]}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 当前筛选提示 -->
+    <view class="filter-tip" wx:if="{{selectedDistrict != '嘉定区' || selectedTown != '全部' || selectedType != '全部' || selectedPeriod != '全部'}}">
+      <text class="tip-icon">🏷️</text>
+      <text class="tip-text">当前筛选：{{selectedDistrict}} {{selectedTown != '全部' ? '· ' + selectedTown : ''}} {{selectedType != '全部' ? '· ' + selectedType : ''}} {{selectedPeriod != '全部' ? '· ' + selectedPeriod : ''}}</text>
+      <text class="tip-clear" bindtap="clearFilter">清除</text>
+    </view>
+  </view>
+
+  <!-- 加载中骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton-container">
+    <view class="skeleton-card" wx:for="{{3}}" wx:key="index">
+      <view class="skeleton-header">
+        <view class="skeleton-title skeleton"></view>
+        <view class="skeleton-badge skeleton"></view>
+      </view>
+      <view class="skeleton-content">
+        <view class="skeleton-line skeleton"></view>
+        <view class="skeleton-line short skeleton"></view>
+      </view>
+      <view class="skeleton-tags">
+        <view class="skeleton-tag skeleton"></view>
+        <view class="skeleton-tag skeleton"></view>
+        <view class="skeleton-tag skeleton"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学校列表 -->
+  <view wx:else class="school-list">
+    <view class="list-header">
+      <text class="count-icon">🏫</text>
+      <text class="count-text">共 <text class="count-num">{{filteredSchools.length}}</text> 所学校</text>
+    </view>
+    
+    <view 
+      wx:for="{{filteredSchools}}" 
+      wx:key="school_id" 
+      class="school-card"
+      bindtap="onSchoolTap"
+      data-school="{{item}}"
+    >
+      <!-- 卡片左侧内容 -->
+      <view class="card-content">
+        <!-- 学校名称行 -->
+        <view class="school-name-row">
+          <text class="school-name">{{item.school_name}}</text>
+          <view class="school-type-badge {{item.basic_info.school_type === '公办' ? 'public' : 'private'}}">
+            {{item.basic_info.school_type}}
+          </view>
+        </view>
+        
+        <!-- 位置和创办信息 -->
+        <view class="school-meta-row">
+          <view class="meta-item">
+            <text class="meta-icon">📍</text>
+            <text class="meta-text">{{item.town}}</text>
+          </view>
+          <view class="meta-item" wx:if="{{item.basic_info.founded_year}}">
+            <text class="meta-icon">📅</text>
+            <text class="meta-text">{{item.basic_info.founded_year}}年创办</text>
+          </view>
+        </view>
+        
+        <!-- 地址信息 -->
+        <view class="school-address" wx:if="{{item.basic_info.address}}">
+          <text class="address-icon">🏢</text>
+          <text class="address-text ellipsis">{{item.basic_info.address}}</text>
+        </view>
+      </view>
+      
+      <!-- 右侧箭头 -->
+      <view class="card-arrow">
+        <text class="arrow-icon">›</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{filteredSchools.length === 0 && !loading}}" class="empty-state">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">暂无符合条件的学校</text>
+      <text class="empty-tip">请尝试修改筛选条件</text>
+      <view class="empty-btn" bindtap="clearFilter">清除筛选</view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="list-footer" wx:if="{{filteredSchools.length > 0}}">
+      <text>— 已展示全部 {{filteredSchools.length}} 所学校 —</text>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>
